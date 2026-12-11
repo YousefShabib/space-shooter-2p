@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/player.gd" id="1_lmuq0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t8kib"]
+radius = 14.0
+
+[node name="Player" type="Area2D"]
+script = ExtResource("1_lmuq0")
+speed = 420.0
+fire_cooldown = 0.22
+invuln_time = 2.0
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.3, 0.9, 1, 1)
+polygon = PackedVector2Array(0, -22, 16, 18, 0, 10, -16, 18)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_t8kib")

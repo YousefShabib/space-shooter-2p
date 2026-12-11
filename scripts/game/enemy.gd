@@ -1,5 +1,6 @@
 extends Area2D
-## Enemy that flies down the screen with a small side-to-side wobble.
+## Enemy (scenes/game/enemy.tscn). Flies down the screen with a small
+## side-to-side wobble.
 
 const POINTS := 10
 
@@ -12,18 +13,6 @@ var _wobble := 0.0
 func _ready() -> void:
 	add_to_group("enemy")
 	_wobble = randf_range(0.0, 80.0)
-	var body := Polygon2D.new()
-	var pts := PackedVector2Array()
-	for i in 6:
-		pts.append(Vector2.from_angle(TAU * i / 6.0) * 18.0)
-	body.polygon = pts
-	body.color = Color(1.0, 0.3, 0.35)
-	add_child(body)
-	var shape := CollisionShape2D.new()
-	var circle := CircleShape2D.new()
-	circle.radius = 17
-	shape.shape = circle
-	add_child(shape)
 
 
 func _process(delta: float) -> void:

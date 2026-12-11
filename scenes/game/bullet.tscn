@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/bullet.gd" id="1_n4lid"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxe58"]
+size = Vector2(4, 16)
+
+[node name="Bullet" type="Area2D"]
+script = ExtResource("1_n4lid")
+
+[node name="Body" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2, -8, 2, -8, 2, 8, -2, 8)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jxe58")

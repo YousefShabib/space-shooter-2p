@@ -1,10 +1,10 @@
 extends Area2D
-## Player ship. The same script serves both players; the input prefix
-## ("p1_" / "p2_") decides which keys control it.
+## Player ship (scenes/game/player.tscn). The same scene serves both players;
+## the input prefix ("p1_" / "p2_") decides which keys control it.
 
 signal died(player_id: int)
 
-const BulletScript := preload("res://scripts/bullet.gd")
+const BulletScene := preload("res://scenes/game/bullet.tscn")
 
 @export var speed := 420.0
 @export var fire_cooldown := 0.22
@@ -16,6 +16,8 @@ var color := Color(0.3, 0.9, 1.0)
 var _cooldown := 0.0
 var _invuln := 0.0
 
+@onready var body: Polygon2D = $Body
+
 
 func setup(id: int, ship_color: Color) -> void:
 	player_id = id
@@ -25,16 +27,7 @@ func setup(id: int, ship_color: Color) -> void:
 
 func _ready() -> void:
 	add_to_group("player")
-	# Placeholder art (Role 1 will replace with a Sprite2D).
-	var body := Polygon2D.new()
-	body.polygon = PackedVector2Array([Vector2(0, -22), Vector2(16, 18), Vector2(0, 10), Vector2(-16, 18)])
 	body.color = color
-	add_child(body)
-	var shape := CollisionShape2D.new()
-	var circle := CircleShape2D.new()
-	circle.radius = 14
-	shape.shape = circle
-	add_child(shape)
 	area_entered.connect(_on_area_entered)
 
 
@@ -60,7 +53,7 @@ func _process(delta: float) -> void:
 
 
 func _shoot() -> void:
-	var bullet: Area2D = BulletScript.new()
+	var bullet := BulletScene.instantiate()
 	bullet.shooter_id = player_id
 	bullet.color = color
 	bullet.position = position + Vector2(0, -26)
