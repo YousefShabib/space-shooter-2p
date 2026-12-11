@@ -1,0 +1,85 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ui.gd" id="1_mq45u"]
+[ext_resource type="Theme" path="res://scenes/ui/theme/space_duo_theme.tres" id="2_v6nst"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/hud.tscn" id="3_dkber"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/main_menu.tscn" id="4_nnddf"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/mode_select.tscn" id="5_bl7f6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/two_players.tscn" id="6_nwve2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/lobby.tscn" id="7_cxqwk"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/host.tscn" id="8_yr2f0"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/join.tscn" id="9_k8y3r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/connection.tscn" id="10_p4fbk"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/disconnected.tscn" id="11_l1uun"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/settings.tscn" id="12_foa75"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/controls.tscn" id="13_03313"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/pause.tscn" id="14_y1whq"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/chat.tscn" id="15_64ook"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screens/game_over.tscn" id="16_qu4i8"]
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_mq45u")
+
+[node name="Screens" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("2_v6nst")
+
+[node name="HUD" parent="Screens" instance=ExtResource("3_dkber")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="MainMenu" parent="Screens" instance=ExtResource("4_nnddf")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="ModeSelect" parent="Screens" instance=ExtResource("5_bl7f6")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="TwoPlayers" parent="Screens" instance=ExtResource("6_nwve2")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="Lobby" parent="Screens" instance=ExtResource("7_cxqwk")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="Host" parent="Screens" instance=ExtResource("8_yr2f0")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="Join" parent="Screens" instance=ExtResource("9_k8y3r")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="Connection" parent="Screens" instance=ExtResource("10_p4fbk")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="Disconnected" parent="Screens" instance=ExtResource("11_l1uun")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="Settings" parent="Screens" instance=ExtResource("12_foa75")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="Controls" parent="Screens" instance=ExtResource("13_03313")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="Pause" parent="Screens" instance=ExtResource("14_y1whq")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="Chat" parent="Screens" instance=ExtResource("15_64ook")]
+layout_mode = 1
+anchors_preset = 15
+
+[node name="GameOver" parent="Screens" instance=ExtResource("16_qu4i8")]
+layout_mode = 1
+anchors_preset = 15

@@ -1,0 +1,43 @@
+[gd_resource type="Theme" load_steps=5 format=3]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pq61n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c4erw"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(0.396078, 0.270588, 0.682353, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_46b2d"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(0.160784, 0.211765, 0.32549, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqg4h"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(0.317647, 0.196078, 0.552941, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[resource]
+Button/font_sizes/font_size = 21
+Button/styles/focus = SubResource("StyleBoxEmpty_pq61n")
+Button/styles/hover = SubResource("StyleBoxFlat_c4erw")
+Button/styles/normal = SubResource("StyleBoxFlat_46b2d")
+Button/styles/pressed = SubResource("StyleBoxFlat_cqg4h")
+CheckButton/font_sizes/font_size = 21
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 20
+LineEdit/font_sizes/font_size = 20
+TitleLabel/base_type = &"Label"
+TitleLabel/font_sizes/font_size = 54
