@@ -62,7 +62,9 @@ it up. New tiles go in `space_tiles.png` and are set up in `space_tileset.tres`.
 1. Gameplay variety: 2 or 3 enemy types (a shooter enemy, a tanky one), power-ups
    (rapid fire, shield, extra life), and a boss wave.
 2. Integration: merge the Role 1, 3 and 4 branches into `main`, then test and fix conflicts.
-3. Exports: set up `export_presets.cfg` for Windows, macOS and Web, and build the release.
+3. Exports: `export_presets.cfg` is set up for Windows (`SpaceDuo.exe`) and macOS
+   (`SpaceDuo.zip`, universal, ad-hoc signed). To build, install the Godot 4.3 export
+   templates (Editor > Manage Export Templates), then Project > Export.
 
 ### Role 3: Multiplayer Engineer
 1. Online mode with `ENetMultiplayerPeer`: host, join, and a lobby, using the Host,
