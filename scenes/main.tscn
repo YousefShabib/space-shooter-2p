@@ -1,6 +1,41 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/game/main.gd" id="1_rtids"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/nebula.png" id="2_5wjtw"]
+[ext_resource type="Script" path="res://scripts/game/starfield.gd" id="3_jfb8j"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ui.tscn" id="4_o7kp3"]
+
+[ext_resource type="Script" path="res://scripts/game/wave_spawner.gd" id="9_waves"]
 
 [node name="Main" type="Node2D"]
-script = ExtResource("1_main")
+process_mode = 3
+script = ExtResource("1_rtids")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Nebula" type="TextureRect" parent="Background"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_5wjtw")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Camera" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="Starfield" type="Node2D" parent="."]
+process_mode = 1
+script = ExtResource("3_jfb8j")
+
+[node name="World" type="Node2D" parent="."]
+process_mode = 1
+
+[node name="WaveSpawner" type="Node" parent="."]
+process_mode = 1
+script = ExtResource("9_waves")
+
+[node name="UI" parent="." instance=ExtResource("4_o7kp3")]

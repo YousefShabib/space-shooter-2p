@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="TileSet" path="res://assets/tiles/space_tileset.tres" id="1_tiles"]
+[ext_resource type="Script" path="res://scripts/game/asteroid_field.gd" id="2_field"]
+
+[node name="AsteroidField" type="TileMapLayer"]
+tile_set = ExtResource("1_tiles")
+script = ExtResource("2_field")

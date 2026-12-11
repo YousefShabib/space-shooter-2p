@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/bullet.gd" id="1_chk18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bullet.png" id="2_bwdgw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54crx"]
+size = Vector2(4, 16)
+
+[node name="Bullet" type="Area2D"]
+script = ExtResource("1_chk18")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2_bwdgw")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_54crx")

@@ -7,6 +7,7 @@ enum State { MENU, PLAYING, PAUSED, GAME_OVER }
 signal state_changed(new_state: int)
 signal score_changed(player_id: int, score: int)
 signal lives_changed(player_id: int, lives: int)
+signal wave_changed(wave: int)
 
 const SAVE_PATH := "user://save.cfg"
 const START_LIVES := 3
@@ -23,12 +24,18 @@ var state: int = State.MENU
 var scores := {1: 0, 2: 0}
 var lives := {1: START_LIVES, 2: START_LIVES}
 var high_score := 0
+var wave := 0
+var player_count := 2
+var fullscreen := false
+var music_volume := 0.7
+var sfx_volume := 0.8
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_input_map()
 	load_data()
+	_apply_fullscreen()
 
 
 # ---------------- State machine ----------------
@@ -40,11 +47,17 @@ func change_state(new_state: int) -> void:
 
 # ---------------- Match data ----------------
 func reset_match() -> void:
+	wave = 0
 	for id in [1, 2]:
 		scores[id] = 0
 		lives[id] = START_LIVES
 		score_changed.emit(id, 0)
 		lives_changed.emit(id, START_LIVES)
+
+
+func set_wave(number: int) -> void:
+	wave = number
+	wave_changed.emit(number)
 
 
 func add_score(player_id: int, amount: int) -> void:
@@ -59,6 +72,8 @@ func lose_life(player_id: int) -> int:
 
 
 func is_match_over() -> bool:
+	if player_count == 1:
+		return lives[1] <= 0
 	return lives[1] <= 0 and lives[2] <= 0
 
 
@@ -84,6 +99,9 @@ func commit_high_score() -> bool:
 func save_data() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("stats", "high_score", high_score)
+	cfg.set_value("settings", "fullscreen", fullscreen)
+	cfg.set_value("settings", "music_volume", music_volume)
+	cfg.set_value("settings", "sfx_volume", sfx_volume)
 	cfg.save(SAVE_PATH)
 
 
@@ -91,6 +109,27 @@ func load_data() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) == OK:
 		high_score = cfg.get_value("stats", "high_score", 0)
+		fullscreen = cfg.get_value("settings", "fullscreen", false)
+		music_volume = cfg.get_value("settings", "music_volume", music_volume)
+		sfx_volume = cfg.get_value("settings", "sfx_volume", sfx_volume)
+
+
+# ---------------- Settings ----------------
+func set_fullscreen(enabled: bool) -> void:
+	fullscreen = enabled
+	_apply_fullscreen()
+	save_data()
+
+
+func set_volumes(music: float, sfx: float) -> void:
+	music_volume = music
+	sfx_volume = sfx
+	save_data()
+
+
+func _apply_fullscreen() -> void:
+	DisplayServer.window_set_mode(
+		DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
 
 
 # ---------------- Input map ----------------

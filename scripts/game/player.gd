@@ -1,20 +1,25 @@
 extends Area2D
-## Player ship. The same script serves both players; the input prefix
-## ("p1_" / "p2_") decides which keys control it.
+## Player ship (scenes/game/player.tscn). The same scene serves both players;
+## the input prefix ("p1_" / "p2_") decides which keys control it.
 
 signal died(player_id: int)
 
-const BulletScript := preload("res://scripts/bullet.gd")
+const BulletScene := preload("res://scenes/game/bullet.tscn")
 
 @export var speed := 420.0
 @export var fire_cooldown := 0.22
 @export var invuln_time := 2.0
+## Ship art for player 1 and player 2 (set in player.tscn).
+@export var ship_textures: Array[Texture2D] = []
 
 var player_id := 1
 var prefix := "p1_"
 var color := Color(0.3, 0.9, 1.0)
 var _cooldown := 0.0
 var _invuln := 0.0
+
+@onready var body: Sprite2D = $Body
+@onready var engine: CPUParticles2D = $Engine
 
 
 func setup(id: int, ship_color: Color) -> void:
@@ -25,17 +30,11 @@ func setup(id: int, ship_color: Color) -> void:
 
 func _ready() -> void:
 	add_to_group("player")
-	# Placeholder art (Role 1 will replace with a Sprite2D).
-	var body := Polygon2D.new()
-	body.polygon = PackedVector2Array([Vector2(0, -22), Vector2(16, 18), Vector2(0, 10), Vector2(-16, 18)])
-	body.color = color
-	add_child(body)
-	var shape := CollisionShape2D.new()
-	var circle := CircleShape2D.new()
-	circle.radius = 14
-	shape.shape = circle
-	add_child(shape)
+	if ship_textures.size() >= player_id:
+		body.texture = ship_textures[player_id - 1]
+	engine.color = color
 	area_entered.connect(_on_area_entered)
+	body_shape_entered.connect(_on_body_shape_entered)
 
 
 func _process(delta: float) -> void:
@@ -60,11 +59,12 @@ func _process(delta: float) -> void:
 
 
 func _shoot() -> void:
-	var bullet: Area2D = BulletScript.new()
+	var bullet := BulletScene.instantiate()
 	bullet.shooter_id = player_id
 	bullet.color = color
 	bullet.position = position + Vector2(0, -26)
 	get_parent().add_child(bullet)
+	Audio.play("shoot", 0.08)
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -73,12 +73,24 @@ func _on_area_entered(area: Area2D) -> void:
 		take_hit()
 
 
+## Flying into a tile of the asteroid field: take its damage and smash it.
+func _on_body_shape_entered(body_rid: RID, body: Node2D, _body_shape: int, _local_shape: int) -> void:
+	if body.has_method("damage_for_body") and body.damage_for_body(body_rid) > 0:
+		body.break_body(body_rid)
+		take_hit()
+
+
 func take_hit() -> void:
 	if _invuln > 0.0:
 		return
 	var remaining: int = GameState.lose_life(player_id)
+	Audio.play("player_hit")
+	Fx.shake(10.0)
 	if remaining <= 0:
+		Fx.explode(get_parent(), position, color, true)
+		Audio.play("explosion")
 		died.emit(player_id)
 		queue_free()
 	else:
+		Fx.flash(body)
 		_invuln = invuln_time
