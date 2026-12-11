@@ -47,7 +47,7 @@ editor without touching the game code, as long as the button names stay the same
 ## Next steps by role
 
 ### Role 1: UI/UX Designer
-Done. Optional polish: a custom font in `space_duo_theme.tres`, and more art for any new
+Done, including the Orbitron font (SIL Open Font License, see `assets/fonts/OFL.txt`). Optional polish: more art for any new
 enemy types or power-ups that Role 2 adds.
 
 **Asset pipeline (placeholder to final):** to change any art or sound, replace the file

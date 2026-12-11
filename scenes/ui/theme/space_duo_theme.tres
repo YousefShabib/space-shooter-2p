@@ -1,4 +1,7 @@
-[gd_resource type="Theme" load_steps=9 format=3]
+[gd_resource type="Theme" load_steps=11 format=3]
+
+[ext_resource type="FontVariation" path="res://assets/fonts/orbitron_black.tres" id="1_jjyb2"]
+[ext_resource type="FontVariation" path="res://assets/fonts/orbitron_semibold.tres" id="2_3mxab"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uck56"]
 
@@ -68,12 +71,13 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [resource]
-Button/font_sizes/font_size = 21
+default_font = ExtResource("2_3mxab")
+Button/font_sizes/font_size = 19
 Button/styles/focus = SubResource("StyleBoxEmpty_uck56")
 Button/styles/hover = SubResource("StyleBoxFlat_0ugbx")
 Button/styles/normal = SubResource("StyleBoxFlat_oqdxb")
 Button/styles/pressed = SubResource("StyleBoxFlat_c7hwq")
-CheckButton/font_sizes/font_size = 21
+CheckButton/font_sizes/font_size = 19
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_xbula")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_xbula")
 HSlider/styles/slider = SubResource("StyleBoxFlat_3w6j4")
@@ -81,13 +85,15 @@ HudLabel/base_type = &"Label"
 HudLabel/colors/font_shadow_color = Color(0, 0, 0, 0.6)
 HudLabel/constants/shadow_offset_x = 2
 HudLabel/constants/shadow_offset_y = 2
-HudLabel/font_sizes/font_size = 26
+HudLabel/font_sizes/font_size = 24
+HudLabel/fonts/font = ExtResource("1_jjyb2")
 Label/colors/font_color = Color(1, 1, 1, 1)
-Label/font_sizes/font_size = 20
-LineEdit/font_sizes/font_size = 20
+Label/font_sizes/font_size = 18
+LineEdit/font_sizes/font_size = 18
 LineEdit/styles/focus = SubResource("StyleBoxEmpty_gipp2")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_ngsur")
 TitleLabel/base_type = &"Label"
 TitleLabel/colors/font_outline_color = Color(0.396078, 0.270588, 0.682353, 1)
 TitleLabel/constants/outline_size = 10
-TitleLabel/font_sizes/font_size = 54
+TitleLabel/font_sizes/font_size = 50
+TitleLabel/fonts/font = ExtResource("1_jjyb2")

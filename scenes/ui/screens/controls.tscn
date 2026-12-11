@@ -45,12 +45,12 @@ horizontal_alignment = 1
 
 [node name="P1Keys" type="Label" parent="Center/VBox"]
 layout_mode = 2
-text = "P1: WASD to move · Space to shoot"
+text = "P1: WASD to move, Space to shoot"
 horizontal_alignment = 1
 
 [node name="P2Keys" type="Label" parent="Center/VBox"]
 layout_mode = 2
-text = "P2: Arrow keys to move · Enter to shoot"
+text = "P2: Arrow keys to move, Enter to shoot"
 horizontal_alignment = 1
 
 [node name="PauseKey" type="Label" parent="Center/VBox"]

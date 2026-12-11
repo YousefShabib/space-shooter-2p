@@ -46,12 +46,12 @@ horizontal_alignment = 1
 [node name="Local" type="Button" parent="Center/VBox"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-text = "Local · Same Device"
+text = "Local - Same Device"
 
 [node name="Online" type="Button" parent="Center/VBox"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-text = "Online · Two Devices"
+text = "Online - Two Devices"
 
 [node name="Back" type="Button" parent="Center/VBox"]
 custom_minimum_size = Vector2(0, 48)
