@@ -31,14 +31,19 @@ var settings_back := "menu"
 	"game_over": $Screens/GameOver,
 }
 @onready var hud: Control = $Screens/HUD
-@onready var p1_label: Label = $Screens/HUD/%P1Label
-@onready var p2_label: Label = $Screens/HUD/%P2Label
+@onready var p1_score: Label = $Screens/HUD/%P1Score
+@onready var p2_score: Label = $Screens/HUD/%P2Score
+@onready var p1_lives: HBoxContainer = $Screens/HUD/%P1Lives
+@onready var p2_lives: HBoxContainer = $Screens/HUD/%P2Lives
+@onready var p2_box: Control = $Screens/HUD/%P2Box
 @onready var high_score_label: Label = $Screens/HUD/%HighScoreLabel
 @onready var result_label: Label = $Screens/GameOver/%ResultLabel
 @onready var host_address: Label = $Screens/Host/%HostAddress
 @onready var ip_input: LineEdit = $Screens/Join/%IpInput
 @onready var connection_status: Label = $Screens/Connection/%StatusLabel
 @onready var fullscreen_button: CheckButton = $Screens/Settings/%Fullscreen
+@onready var music_slider: HSlider = $Screens/Settings/%MusicSlider
+@onready var sfx_slider: HSlider = $Screens/Settings/%SfxSlider
 
 ## Where each "Back" button goes.
 const BACK := {
@@ -56,9 +61,13 @@ func _ready() -> void:
 	for key in screens:
 		screens[key].action.connect(_on_action.bind(key))
 	GameState.state_changed.connect(_on_state_changed)
-	GameState.score_changed.connect(func(_id, _s): refresh_hud())
-	GameState.lives_changed.connect(func(_id, _l): refresh_hud())
+	GameState.score_changed.connect(_on_score_changed)
+	GameState.lives_changed.connect(_on_lives_changed)
 	fullscreen_button.button_pressed = GameState.fullscreen
+	music_slider.value = GameState.music_volume
+	sfx_slider.value = GameState.sfx_volume
+	music_slider.value_changed.connect(func(_v): _on_volume_changed())
+	sfx_slider.value_changed.connect(func(_v): _on_volume_changed())
 	refresh_hud()
 
 
@@ -127,10 +136,35 @@ func _on_state_changed(new_state: int) -> void:
 
 
 func refresh_hud() -> void:
-	p1_label.text = "P1  Score: %d   Lives: %d" % [GameState.scores[1], GameState.lives[1]]
-	p2_label.text = "P2  Score: %d   Lives: %d" % [GameState.scores[2], GameState.lives[2]]
-	p2_label.visible = GameState.player_count == 2
-	high_score_label.text = "High Score: %d" % GameState.high_score
+	p1_score.text = str(GameState.scores[1])
+	p2_score.text = str(GameState.scores[2])
+	_set_hearts(p1_lives, GameState.lives[1])
+	_set_hearts(p2_lives, GameState.lives[2])
+	p2_box.visible = GameState.player_count == 2
+	high_score_label.text = str(GameState.high_score)
+
+
+func _set_hearts(row: HBoxContainer, lives: int) -> void:
+	for i in row.get_child_count():
+		var heart := row.get_child(i) as CanvasItem
+		heart.modulate.a = 1.0 if i < lives else 0.18
+
+
+func _on_score_changed(player_id: int, _score: int) -> void:
+	refresh_hud()
+	if GameState.state == GameState.State.PLAYING:
+		Fx.pop(p1_score if player_id == 1 else p2_score)
+
+
+func _on_lives_changed(player_id: int, _lives: int) -> void:
+	refresh_hud()
+	if GameState.state == GameState.State.PLAYING:
+		Fx.pop(p1_lives if player_id == 1 else p2_lives, 1.4)
+
+
+func _on_volume_changed() -> void:
+	GameState.set_volumes(music_slider.value, sfx_slider.value)
+	Audio.apply_volumes()
 
 
 func set_game_over_result(new_record: bool) -> void:

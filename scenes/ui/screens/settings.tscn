@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/screen.gd" id="1_pdjks"]
+[ext_resource type="Script" path="res://scripts/ui/screen.gd" id="1_675i5"]
 
 [node name="Settings" type="Control"]
 visible = false
@@ -11,7 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_pdjks")
+script = ExtResource("1_675i5")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -21,7 +21,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.0627451, 0.0941176, 0.168627, 0.960784)
+color = Color(0.0627451, 0.0941176, 0.168627, 0.72)
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -47,6 +47,30 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 text = "Fullscreen"
+
+[node name="MusicLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+text = "Music Volume"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="SfxLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+text = "Effects Volume"
+horizontal_alignment = 1
+
+[node name="SfxSlider" type="HSlider" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
 
 [node name="Controls" type="Button" parent="Center/VBox"]
 custom_minimum_size = Vector2(0, 48)

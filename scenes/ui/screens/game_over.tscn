@@ -1,6 +1,26 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/screen.gd" id="1_u1i2c"]
+[ext_resource type="Script" path="res://scripts/ui/screen.gd" id="1_ttefh"]
+
+[sub_resource type="Animation" id="Animation_p0e3c"]
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Center/VBox/Title:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.3, 0.3, 0), Color(1, 0.4, 0.4, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fsa18"]
+_data = {
+"appear": SubResource("Animation_p0e3c")
+}
 
 [node name="GameOver" type="Control"]
 visible = false
@@ -11,7 +31,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_u1i2c")
+script = ExtResource("1_ttefh")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -21,7 +41,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.0627451, 0.0941176, 0.168627, 0.960784)
+color = Color(0.0627451, 0.0941176, 0.168627, 0.72)
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -58,3 +78,8 @@ text = "Play Again"
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Main Menu"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_fsa18")
+}

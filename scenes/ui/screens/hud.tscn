@@ -1,4 +1,7 @@
-[gd_scene format=3]
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/heart.png" id="1_1t5l3"]
+[ext_resource type="Texture2D" path="res://assets/icons/star.png" id="2_fafbn"]
 
 [node name="HUD" type="Control"]
 visible = false
@@ -16,33 +19,111 @@ anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
 
 [node name="Bar" type="HBoxContainer" parent="Margin"]
 layout_mode = 2
 
-[node name="P1Label" type="Label" parent="Margin/Bar"]
+[node name="P1Box" type="HBoxContainer" parent="Margin/Bar"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_constants/separation = 12
+
+[node name="P1Tag" type="Label" parent="Margin/Bar/P1Box"]
+layout_mode = 2
+theme_type_variation = &"HudLabel"
 theme_override_colors/font_color = Color(0.3, 0.9, 1, 1)
 text = "P1"
-
-[node name="HighScoreLabel" type="Label" parent="Margin/Bar"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
-theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
-text = "High Score"
 horizontal_alignment = 1
 
-[node name="P2Label" type="Label" parent="Margin/Bar"]
+[node name="P1Score" type="Label" parent="Margin/Bar/P1Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+theme_override_colors/font_color = Color(0.3, 0.9, 1, 1)
+text = "0"
+horizontal_alignment = 1
+
+[node name="P1Lives" type="HBoxContainer" parent="Margin/Bar/P1Box"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_constants/separation = 4
+
+[node name="Heart1" type="TextureRect" parent="Margin/Bar/P1Box/P1Lives"]
+layout_mode = 2
+texture = ExtResource("1_1t5l3")
+stretch_mode = 3
+
+[node name="Heart2" type="TextureRect" parent="Margin/Bar/P1Box/P1Lives"]
+layout_mode = 2
+texture = ExtResource("1_1t5l3")
+stretch_mode = 3
+
+[node name="Heart3" type="TextureRect" parent="Margin/Bar/P1Box/P1Lives"]
+layout_mode = 2
+texture = ExtResource("1_1t5l3")
+stretch_mode = 3
+
+[node name="HighScoreBox" type="HBoxContainer" parent="Margin/Bar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Star" type="TextureRect" parent="Margin/Bar/HighScoreBox"]
+layout_mode = 2
+texture = ExtResource("2_fafbn")
+stretch_mode = 3
+
+[node name="HighScoreLabel" type="Label" parent="Margin/Bar/HighScoreBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.86, 0.35, 1)
+text = "0"
+horizontal_alignment = 1
+
+[node name="P2Box" type="HBoxContainer" parent="Margin/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="P2Lives" type="HBoxContainer" parent="Margin/Bar/P2Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Heart1" type="TextureRect" parent="Margin/Bar/P2Box/P2Lives"]
+layout_mode = 2
+texture = ExtResource("1_1t5l3")
+stretch_mode = 3
+
+[node name="Heart2" type="TextureRect" parent="Margin/Bar/P2Box/P2Lives"]
+layout_mode = 2
+texture = ExtResource("1_1t5l3")
+stretch_mode = 3
+
+[node name="Heart3" type="TextureRect" parent="Margin/Bar/P2Box/P2Lives"]
+layout_mode = 2
+texture = ExtResource("1_1t5l3")
+stretch_mode = 3
+
+[node name="P2Score" type="Label" parent="Margin/Bar/P2Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+theme_override_colors/font_color = Color(1, 0.75, 0.25, 1)
+text = "0"
+horizontal_alignment = 1
+
+[node name="P2Tag" type="Label" parent="Margin/Bar/P2Box"]
+layout_mode = 2
+theme_type_variation = &"HudLabel"
 theme_override_colors/font_color = Color(1, 0.75, 0.25, 1)
 text = "P2"
-horizontal_alignment = 2
+horizontal_alignment = 1
