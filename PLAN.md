@@ -4,7 +4,11 @@
 - **Role 2 (GDScript):** playable local 2-player build with placeholder graphics.
   The game loop, state machine, input map, scoring, lives, difficulty ramp, and high-score
   save are all done.
-- **Role 1 (UI/UX):** not started yet. The game uses placeholder shapes and plain-text screens.
+- **Role 1 (UI/UX):** the full screen flow is done (Main Menu, Mode Select, 2-Player choice,
+  Lobby, Host, Join, Connection, Settings, Controls, HUD, Pause, AI Copilot, Game Over).
+  The final art, fonts, animations and sound are still missing.
+- **Integration (Role 2):** Role 1's screens are merged into `main`. 1-player mode is wired into
+  the game state, the fullscreen setting is saved, and returning to the menu clears the match.
 - **Role 3 (Multiplayer)** and **Role 4 (AI/LLM):** these will plug into the structure below.
 
 ## Next steps by role

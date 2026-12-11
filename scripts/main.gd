@@ -77,13 +77,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				_show_screen("pause")
 		elif event.is_action_pressed("to_menu"):
-			_clear_world()
-			GameState.change_state(GameState.State.MENU)
+			_return_to_menu()
 	elif s == GameState.State.GAME_OVER:
 		if event.is_action_pressed("restart"):
 			start_game()
 		elif event.is_action_pressed("to_menu"):
-			GameState.change_state(GameState.State.MENU)
+			_return_to_menu()
 
 
 # ---------------- Game loop ----------------
@@ -117,7 +116,7 @@ func _spawn_enemy() -> void:
 
 
 func _on_player_died(_id: int) -> void:
-	if (player_count == 1 and GameState.lives[1] == 0) or GameState.is_match_over():
+	if GameState.is_match_over():
 		end_game()
 
 
@@ -140,15 +139,14 @@ func _clear_world() -> void:
 
 # ---------------- Screens ----------------
 func _on_state_changed(new_state: int) -> void:
-	match new_state:
-		GameState.State.MENU:
-			_show_screen("menu")
-		GameState.State.PLAYING:
-			_show_screen("")
-		GameState.State.PAUSED:
-			_show_screen("pause")
-		GameState.State.GAME_OVER:
-			_show_screen("game_over")
+	if new_state == GameState.State.MENU:
+		_show_screen("menu")
+	elif new_state == GameState.State.PLAYING:
+		_show_screen("")
+	elif new_state == GameState.State.PAUSED:
+		_show_screen("pause")
+	elif new_state == GameState.State.GAME_OVER:
+		_show_screen("game_over")
 	_refresh_hud()
 
 
@@ -161,6 +159,7 @@ func _show_screen(key: String) -> void:
 
 func _start_local(count: int) -> void:
 	player_count = count
+	GameState.player_count = count
 	start_game()
 
 
@@ -260,10 +259,8 @@ func _build_ui() -> void:
 	])
 	var fullscreen := CheckButton.new()
 	fullscreen.text = "Fullscreen"
-	fullscreen.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-	fullscreen.toggled.connect(func(enabled):
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_WINDOWED)
-	)
+	fullscreen.button_pressed = GameState.fullscreen
+	fullscreen.toggled.connect(GameState.set_fullscreen)
 	settings.add_child(fullscreen)
 	settings.move_child(fullscreen, 1)
 	_add_page("controls", "CONTROLS", [["Back", func(): _show_screen("settings")]], [

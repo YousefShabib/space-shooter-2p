@@ -23,12 +23,15 @@ var state: int = State.MENU
 var scores := {1: 0, 2: 0}
 var lives := {1: START_LIVES, 2: START_LIVES}
 var high_score := 0
+var player_count := 2
+var fullscreen := false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_input_map()
 	load_data()
+	_apply_fullscreen()
 
 
 # ---------------- State machine ----------------
@@ -59,6 +62,8 @@ func lose_life(player_id: int) -> int:
 
 
 func is_match_over() -> bool:
+	if player_count == 1:
+		return lives[1] <= 0
 	return lives[1] <= 0 and lives[2] <= 0
 
 
@@ -84,6 +89,7 @@ func commit_high_score() -> bool:
 func save_data() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("stats", "high_score", high_score)
+	cfg.set_value("settings", "fullscreen", fullscreen)
 	cfg.save(SAVE_PATH)
 
 
@@ -91,6 +97,19 @@ func load_data() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) == OK:
 		high_score = cfg.get_value("stats", "high_score", 0)
+		fullscreen = cfg.get_value("settings", "fullscreen", false)
+
+
+# ---------------- Settings ----------------
+func set_fullscreen(enabled: bool) -> void:
+	fullscreen = enabled
+	_apply_fullscreen()
+	save_data()
+
+
+func _apply_fullscreen() -> void:
+	DisplayServer.window_set_mode(
+		DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
 
 
 # ---------------- Input map ----------------
