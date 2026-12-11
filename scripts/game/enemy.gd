@@ -29,4 +29,6 @@ func destroy(by_player: int) -> void:
 		return
 	_dead = true
 	GameState.add_score(by_player, POINTS)
+	Fx.explode(get_parent(), position, Color(1.0, 0.45, 0.35))
+	Audio.play("explosion", 0.12)
 	queue_free()

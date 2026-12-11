@@ -9,6 +9,8 @@ const BulletScene := preload("res://scenes/game/bullet.tscn")
 @export var speed := 420.0
 @export var fire_cooldown := 0.22
 @export var invuln_time := 2.0
+## Ship art for player 1 and player 2 (set in player.tscn).
+@export var ship_textures: Array[Texture2D] = []
 
 var player_id := 1
 var prefix := "p1_"
@@ -16,7 +18,8 @@ var color := Color(0.3, 0.9, 1.0)
 var _cooldown := 0.0
 var _invuln := 0.0
 
-@onready var body: Polygon2D = $Body
+@onready var body: Sprite2D = $Body
+@onready var engine: CPUParticles2D = $Engine
 
 
 func setup(id: int, ship_color: Color) -> void:
@@ -27,7 +30,9 @@ func setup(id: int, ship_color: Color) -> void:
 
 func _ready() -> void:
 	add_to_group("player")
-	body.color = color
+	if ship_textures.size() >= player_id:
+		body.texture = ship_textures[player_id - 1]
+	engine.color = color
 	area_entered.connect(_on_area_entered)
 
 
@@ -58,6 +63,7 @@ func _shoot() -> void:
 	bullet.color = color
 	bullet.position = position + Vector2(0, -26)
 	get_parent().add_child(bullet)
+	Audio.play("shoot", 0.08)
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -70,8 +76,13 @@ func take_hit() -> void:
 	if _invuln > 0.0:
 		return
 	var remaining: int = GameState.lose_life(player_id)
+	Audio.play("player_hit")
+	Fx.shake(10.0)
 	if remaining <= 0:
+		Fx.explode(get_parent(), position, color, true)
+		Audio.play("explosion")
 		died.emit(player_id)
 		queue_free()
 	else:
+		Fx.flash(body)
 		_invuln = invuln_time

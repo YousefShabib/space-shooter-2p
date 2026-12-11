@@ -1,10 +1,14 @@
 # Plan for Next Work (Group 7, Space Shooter 2P)
 
 ## Where we are now
-- **Role 1 (UI/UX):** all screens are done as `.tscn` scenes with a shared Theme:
-  Main Menu, Mode Select, 2-Player choice, Lobby, Host, Join, Connection, Disconnected,
-  Settings, Controls, HUD, Pause, AI Copilot and Game Over. The final art, font,
-  animations and sound are still missing.
+- **Role 1 (UI/UX):** done. All 14 screens are `.tscn` scenes with a shared Theme
+  (Main Menu, Mode Select, 2-Player choice, Lobby, Host, Join, Connection, Disconnected,
+  Settings, Controls, HUD, Pause, AI Copilot, Game Over). Original art: ship sprites for
+  both players, an enemy drone, bullets, a nebula background, heart and star icons, and
+  an app icon. A 32px tile set with an asteroid terrain set, custom data layers
+  (`solid`, `damage`, `kind`) and collision. Animations: screen fade-ins, button hover,
+  a title pulse (AnimationPlayer), explosions, engine trails, hit flash, screen shake and
+  HUD pops. Sound: 6 sound effects, menu and battle music, and volume sliders.
 - **Role 2 (GDScript):** the game is fully playable in 1-player and local 2-player modes.
   The game loop, state machine, `p1_`/`p2_` input map, scoring, lives, difficulty ramp,
   and the saved high score and fullscreen setting are done. The player, enemy and bullet
@@ -22,10 +26,17 @@ scenes/
     ui.tscn                    UI layer holding every screen
     screens/*.tscn             one scene per screen
     theme/space_duo_theme.tres shared colors, button styles, font sizes
+  fx/explosion.tscn            Role 1: explosion particles
+assets/                        Role 1
+  sprites/  icons/  backgrounds/
+  tiles/space_tiles.png        tile art (4x4 asteroid terrain + 4 special tiles)
+  tiles/space_tileset.tres     TileSet: 32px tiles, terrain set, custom data, physics
+  audio/sfx/  audio/music/
 scripts/
   autoload/game_state.gd       Role 2: state machine, scores, lives, input map, save/load
   game/                        Role 2: main.gd, player.gd, enemy.gd, bullet.gd, starfield.gd
-  ui/                          Role 1: ui.gd (screen switching, HUD), screen.gd (base screen)
+  ui/                          Role 1: ui.gd (screen switching, HUD), screen.gd (base screen),
+                               audio.gd (autoload "Audio"), fx.gd (autoload "Fx"), explosion.gd
 ```
 **How the two sides talk:** every button in a screen sends its node name (for example
 `PlayAgain`) to `ui.gd`, which then sends a signal to `main.gd` (`start_requested`,
@@ -36,17 +47,19 @@ editor without touching the game code, as long as the button names stay the same
 ## Next steps by role
 
 ### Role 1: UI/UX Designer
-1. Final art: ship sprites for P1 and P2, enemies, bullets and a background
-   (replace the `Body` polygon in each game scene with a `Sprite2D`).
-2. A custom font, plus colors and styles in `space_duo_theme.tres`.
-3. Animations (Tween, AnimationPlayer) for screen transitions and hits.
-4. Sound effects and music.
+Done. Optional polish: a custom font in `space_duo_theme.tres`, and more art for any new
+enemy types or power-ups that Role 2 adds.
+
+**Asset pipeline (placeholder to final):** to change any art or sound, replace the file
+in `assets/` with a new one of the same name. Godot re-imports it and every scene picks
+it up. New tiles go in `space_tiles.png` and are set up in `space_tileset.tres`.
 
 ### Role 2: GDScript Developer / Integration
-1. Gameplay variety: 2 or 3 enemy types (a shooter enemy, a tanky one), power-ups
+1. `Grid.gd` helper: spawn enemy waves in grid formations (rows and columns).
+2. A `TileMapLayer` of asteroids using `space_tileset.tres`, reading the `solid` and
+   `damage` custom data to hurt ships that fly into them.
+3. Gameplay variety: 2 or 3 enemy types (a shooter enemy, a tanky one), power-ups
    (rapid fire, shield, extra life), and a boss wave.
-2. Signals for hits, kills and deaths that Role 1 can attach sounds and particles to.
-3. A volume setting saved next to the fullscreen setting.
 4. Integration: merge the Role 1, 3 and 4 branches into `main`, then test and fix conflicts.
 5. Exports: set up `export_presets.cfg` for Windows, macOS and Web, and build the release.
 

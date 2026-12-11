@@ -6,12 +6,12 @@ var shooter_id := 1
 var color := Color.WHITE
 var speed := 750.0
 
-@onready var body: Polygon2D = $Body
+@onready var body: Sprite2D = $Body
 
 
 func _ready() -> void:
 	add_to_group("bullet")
-	body.color = color
+	body.modulate = color
 	area_entered.connect(_on_area_entered)
 
 

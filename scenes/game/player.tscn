@@ -1,19 +1,40 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=7 format=3]
 
-[ext_resource type="Script" path="res://scripts/game/player.gd" id="1_lmuq0"]
+[ext_resource type="Script" path="res://scripts/game/player.gd" id="1_0leks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ship_p1.png" id="2_12lbj"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ship_p2.png" id="3_pptor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/spark.png" id="4_2itbf"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_t8kib"]
-radius = 14.0
+[sub_resource type="Gradient" id="Gradient_3s2hc"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6eh2p"]
+radius = 15.0
 
 [node name="Player" type="Area2D"]
-script = ExtResource("1_lmuq0")
+script = ExtResource("1_0leks")
 speed = 420.0
 fire_cooldown = 0.22
 invuln_time = 2.0
+ship_textures = Array[Texture2D]([ExtResource("2_12lbj"), ExtResource("3_pptor")])
 
-[node name="Body" type="Polygon2D" parent="."]
+[node name="Engine" type="CPUParticles2D" parent="."]
+position = Vector2(0, 26)
+amount = 28
+lifetime = 0.35
+texture = ExtResource("4_2itbf")
+direction = Vector2(0, 1)
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 90.0
+initial_velocity_max = 150.0
+scale_amount_min = 0.35
+scale_amount_max = 0.7
 color = Color(0.3, 0.9, 1, 1)
-polygon = PackedVector2Array(0, -22, 16, 18, 0, 10, -16, 18)
+color_ramp = SubResource("Gradient_3s2hc")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2_12lbj")
 
 [node name="Shape" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_t8kib")
+shape = SubResource("CircleShape2D_6eh2p")

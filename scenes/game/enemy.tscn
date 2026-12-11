@@ -1,16 +1,16 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/game/enemy.gd" id="1_rayqo"]
+[ext_resource type="Script" path="res://scripts/game/enemy.gd" id="1_sbp75"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy_drone.png" id="2_afr5d"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_70216"]
-radius = 17.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_p6ahg"]
+radius = 18.0
 
 [node name="Enemy" type="Area2D"]
-script = ExtResource("1_rayqo")
+script = ExtResource("1_sbp75")
 
-[node name="Body" type="Polygon2D" parent="."]
-color = Color(1, 0.3, 0.35, 1)
-polygon = PackedVector2Array(18, 0, 9, 15.5885, -9, 15.5885, -18, -1.57361e-06, -9, -15.5885, 9, -15.5885)
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2_afr5d")
 
 [node name="Shape" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_70216")
+shape = SubResource("CircleShape2D_p6ahg")

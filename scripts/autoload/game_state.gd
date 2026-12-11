@@ -25,6 +25,8 @@ var lives := {1: START_LIVES, 2: START_LIVES}
 var high_score := 0
 var player_count := 2
 var fullscreen := false
+var music_volume := 0.7
+var sfx_volume := 0.8
 
 
 func _ready() -> void:
@@ -90,6 +92,8 @@ func save_data() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("stats", "high_score", high_score)
 	cfg.set_value("settings", "fullscreen", fullscreen)
+	cfg.set_value("settings", "music_volume", music_volume)
+	cfg.set_value("settings", "sfx_volume", sfx_volume)
 	cfg.save(SAVE_PATH)
 
 
@@ -98,12 +102,20 @@ func load_data() -> void:
 	if cfg.load(SAVE_PATH) == OK:
 		high_score = cfg.get_value("stats", "high_score", 0)
 		fullscreen = cfg.get_value("settings", "fullscreen", false)
+		music_volume = cfg.get_value("settings", "music_volume", music_volume)
+		sfx_volume = cfg.get_value("settings", "sfx_volume", sfx_volume)
 
 
 # ---------------- Settings ----------------
 func set_fullscreen(enabled: bool) -> void:
 	fullscreen = enabled
 	_apply_fullscreen()
+	save_data()
+
+
+func set_volumes(music: float, sfx: float) -> void:
+	music_volume = music
+	sfx_volume = sfx
 	save_data()
 
 
