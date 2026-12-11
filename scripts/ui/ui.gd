@@ -37,6 +37,7 @@ var settings_back := "menu"
 @onready var p2_lives: HBoxContainer = $Screens/HUD/%P2Lives
 @onready var p2_box: Control = $Screens/HUD/%P2Box
 @onready var high_score_label: Label = $Screens/HUD/%HighScoreLabel
+@onready var wave_banner: Label = $Screens/HUD/%WaveBanner
 @onready var result_label: Label = $Screens/GameOver/%ResultLabel
 @onready var host_address: Label = $Screens/Host/%HostAddress
 @onready var ip_input: LineEdit = $Screens/Join/%IpInput
@@ -63,6 +64,7 @@ func _ready() -> void:
 	GameState.state_changed.connect(_on_state_changed)
 	GameState.score_changed.connect(_on_score_changed)
 	GameState.lives_changed.connect(_on_lives_changed)
+	GameState.wave_changed.connect(_on_wave_changed)
 	fullscreen_button.button_pressed = GameState.fullscreen
 	music_slider.value = GameState.music_volume
 	sfx_slider.value = GameState.sfx_volume
@@ -160,6 +162,21 @@ func _on_lives_changed(player_id: int, _lives: int) -> void:
 	refresh_hud()
 	if GameState.state == GameState.State.PLAYING:
 		Fx.pop(p1_lives if player_id == 1 else p2_lives, 1.4)
+
+
+## Shows "WAVE n" in the middle of the screen for a moment.
+func _on_wave_changed(number: int) -> void:
+	if number <= 0:
+		wave_banner.modulate.a = 0.0
+		return
+	wave_banner.text = "WAVE %d" % number
+	wave_banner.pivot_offset = wave_banner.size / 2
+	wave_banner.scale = Vector2.ONE * 1.3
+	var tw := wave_banner.create_tween()
+	tw.tween_property(wave_banner, "modulate:a", 1.0, 0.25)
+	tw.parallel().tween_property(wave_banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK)
+	tw.tween_interval(1.0)
+	tw.tween_property(wave_banner, "modulate:a", 0.0, 0.5)
 
 
 func _on_volume_changed() -> void:

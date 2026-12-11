@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/main.gd" id="1_rtids"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/nebula.png" id="2_5wjtw"]
 [ext_resource type="Script" path="res://scripts/game/starfield.gd" id="3_jfb8j"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ui.tscn" id="4_o7kp3"]
+
+[ext_resource type="Script" path="res://scripts/game/wave_spawner.gd" id="9_waves"]
 
 [node name="Main" type="Node2D"]
 process_mode = 3
@@ -32,7 +34,8 @@ script = ExtResource("3_jfb8j")
 [node name="World" type="Node2D" parent="."]
 process_mode = 1
 
-[node name="SpawnTimer" type="Timer" parent="."]
+[node name="WaveSpawner" type="Node" parent="."]
 process_mode = 1
+script = ExtResource("9_waves")
 
 [node name="UI" parent="." instance=ExtResource("4_o7kp3")]

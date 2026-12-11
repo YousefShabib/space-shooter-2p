@@ -7,6 +7,7 @@ enum State { MENU, PLAYING, PAUSED, GAME_OVER }
 signal state_changed(new_state: int)
 signal score_changed(player_id: int, score: int)
 signal lives_changed(player_id: int, lives: int)
+signal wave_changed(wave: int)
 
 const SAVE_PATH := "user://save.cfg"
 const START_LIVES := 3
@@ -23,6 +24,7 @@ var state: int = State.MENU
 var scores := {1: 0, 2: 0}
 var lives := {1: START_LIVES, 2: START_LIVES}
 var high_score := 0
+var wave := 0
 var player_count := 2
 var fullscreen := false
 var music_volume := 0.7
@@ -45,11 +47,17 @@ func change_state(new_state: int) -> void:
 
 # ---------------- Match data ----------------
 func reset_match() -> void:
+	wave = 0
 	for id in [1, 2]:
 		scores[id] = 0
 		lives[id] = START_LIVES
 		score_changed.emit(id, 0)
 		lives_changed.emit(id, START_LIVES)
+
+
+func set_wave(number: int) -> void:
+	wave = number
+	wave_changed.emit(number)
 
 
 func add_score(player_id: int, amount: int) -> void:

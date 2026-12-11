@@ -34,6 +34,7 @@ func _ready() -> void:
 		body.texture = ship_textures[player_id - 1]
 	engine.color = color
 	area_entered.connect(_on_area_entered)
+	body_shape_entered.connect(_on_body_shape_entered)
 
 
 func _process(delta: float) -> void:
@@ -69,6 +70,13 @@ func _shoot() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("enemy"):
 		area.queue_free()
+		take_hit()
+
+
+## Flying into a tile of the asteroid field: take its damage and smash it.
+func _on_body_shape_entered(body_rid: RID, body: Node2D, _body_shape: int, _local_shape: int) -> void:
+	if body.has_method("damage_for_body") and body.damage_for_body(body_rid) > 0:
+		body.break_body(body_rid)
 		take_hit()
 
 

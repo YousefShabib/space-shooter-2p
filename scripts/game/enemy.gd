@@ -5,20 +5,20 @@ extends Area2D
 const POINTS := 10
 
 var speed := 150.0
+## Side-to-side sway. Enemies in the same wave share it so the formation keeps its shape.
+var wobble := 40.0
 var _dead := false
 var _t := 0.0
-var _wobble := 0.0
 
 
 func _ready() -> void:
 	add_to_group("enemy")
-	_wobble = randf_range(0.0, 80.0)
 
 
 func _process(delta: float) -> void:
 	_t += delta
 	position.y += speed * delta
-	position.x += sin(_t * 3.0) * _wobble * delta
+	position.x += sin(_t * 2.0) * wobble * delta
 	rotation += delta
 	if position.y > get_viewport_rect().size.y + 40:
 		queue_free()
