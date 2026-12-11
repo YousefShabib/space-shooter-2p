@@ -13,6 +13,9 @@
   The game loop, state machine, `p1_`/`p2_` input map, scoring, lives, difficulty ramp,
   and the saved high score and fullscreen setting are done. The player, enemy and bullet
   are now real `.tscn` scenes, and Role 1's screens are integrated through signals.
+  `Grid.gd` is the data grid behind enemy waves (6 formations, each wave faster) and the
+  asteroid field, a `TileMapLayer` that scrolls through every 3rd wave. Ships take damage
+  from the tiles' `damage` custom data, and bullets break tiles (+2 points).
 - **Role 3 (Multiplayer)** and **Role 4 (AI/LLM):** not started. Their screens (Lobby,
   Host, Join, Connection, AI Copilot) are ready and waiting for their code.
 
@@ -21,7 +24,7 @@
 project.godot
 scenes/
   main.tscn                    Role 2: Main scene (Starfield, World, SpawnTimer, UI)
-  game/                        Role 2: player.tscn, enemy.tscn, bullet.tscn
+  game/                        Role 2: player.tscn, enemy.tscn, bullet.tscn, asteroid_field.tscn
   ui/                          Role 1
     ui.tscn                    UI layer holding every screen
     screens/*.tscn             one scene per screen
@@ -34,7 +37,8 @@ assets/                        Role 1
   audio/sfx/  audio/music/
 scripts/
   autoload/game_state.gd       Role 2: state machine, scores, lives, input map, save/load
-  game/                        Role 2: main.gd, player.gd, enemy.gd, bullet.gd, starfield.gd
+  game/                        Role 2: main.gd, player.gd, enemy.gd, bullet.gd, starfield.gd,
+                               grid.gd (data grid), wave_spawner.gd, asteroid_field.gd
   ui/                          Role 1: ui.gd (screen switching, HUD), screen.gd (base screen),
                                audio.gd (autoload "Audio"), fx.gd (autoload "Fx"), explosion.gd
 ```
@@ -55,13 +59,10 @@ in `assets/` with a new one of the same name. Godot re-imports it and every scen
 it up. New tiles go in `space_tiles.png` and are set up in `space_tileset.tres`.
 
 ### Role 2: GDScript Developer / Integration
-1. `Grid.gd` helper: spawn enemy waves in grid formations (rows and columns).
-2. A `TileMapLayer` of asteroids using `space_tileset.tres`, reading the `solid` and
-   `damage` custom data to hurt ships that fly into them.
-3. Gameplay variety: 2 or 3 enemy types (a shooter enemy, a tanky one), power-ups
+1. Gameplay variety: 2 or 3 enemy types (a shooter enemy, a tanky one), power-ups
    (rapid fire, shield, extra life), and a boss wave.
-4. Integration: merge the Role 1, 3 and 4 branches into `main`, then test and fix conflicts.
-5. Exports: set up `export_presets.cfg` for Windows, macOS and Web, and build the release.
+2. Integration: merge the Role 1, 3 and 4 branches into `main`, then test and fix conflicts.
+3. Exports: set up `export_presets.cfg` for Windows, macOS and Web, and build the release.
 
 ### Role 3: Multiplayer Engineer
 1. Online mode with `ENetMultiplayerPeer`: host, join, and a lobby, using the Host,
@@ -90,7 +91,7 @@ it up. New tiles go in `space_tiles.png` and are set up in `space_tileset.tres`.
 ## Timeline (proposed)
 | Week | Goal |
 |---|---|
-| 1 | Role 1 delivers art, font and sound; Role 2 adds enemy types and power-ups |
+| 1 | Role 2 adds enemy types, power-ups and exports |
 | 2 | Role 3 adds online host/join |
 | 3 | Role 4 adds the chatbot; Role 2 integrates all branches |
 | 4 | Polish, bug fixing, exports, and the final demo |
