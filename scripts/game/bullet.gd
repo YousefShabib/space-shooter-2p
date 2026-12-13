@@ -3,6 +3,7 @@ extends Area2D
 ## goes to the right player.
 
 var shooter_id := 1
+var network_id := 0
 var color := Color.WHITE
 var speed := 750.0
 const ASTEROID_POINTS := 2
@@ -24,8 +25,8 @@ func _process(delta: float) -> void:
 
 
 ## Bullets break asteroid tiles for a few points.
-func _on_body_shape_entered(body_rid: RID, body: Node2D, _body_shape: int, _local_shape: int) -> void:
-	if body.has_method("break_body") and body.break_body(body_rid):
+func _on_body_shape_entered(body_rid: RID, collider: Node2D, _body_shape: int, _local_shape: int) -> void:
+	if collider.has_method("break_body") and collider.break_body(body_rid):
 		GameState.add_score(shooter_id, ASTEROID_POINTS)
 		queue_free()
 

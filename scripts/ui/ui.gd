@@ -9,6 +9,8 @@ signal restart_requested
 signal resume_requested
 signal menu_requested
 signal quit_requested
+signal host_requested
+signal join_requested(address: String)
 
 const P1_COLOR := Color(0.3, 0.9, 1.0)
 
@@ -40,6 +42,7 @@ var settings_back := "menu"
 @onready var wave_banner: Label = $Screens/HUD/%WaveBanner
 @onready var result_label: Label = $Screens/GameOver/%ResultLabel
 @onready var host_address: Label = $Screens/Host/%HostAddress
+@onready var host_status: Label = $Screens/Host/%HostStatus
 @onready var ip_input: LineEdit = $Screens/Join/%IpInput
 @onready var connection_status: Label = $Screens/Connection/%StatusLabel
 @onready var fullscreen_button: CheckButton = $Screens/Settings/%Fullscreen
@@ -92,11 +95,11 @@ func _on_action(action: String, screen: String) -> void:
 		"Online":
 			show_screen("lobby")
 		"Host":
-			_show_host()
+			host_requested.emit()
 		"Join":
 			show_screen("join")
 		"Connect":
-			_show_join_status()
+			join_requested.emit(ip_input.text.strip_edges())
 		"BackToJoin":
 			show_screen("join")
 		"BackToLobby":
@@ -120,8 +123,8 @@ func _on_action(action: String, screen: String) -> void:
 # ---------------- Screens ----------------
 func show_screen(key: String) -> void:
 	current_screen = key
-	for name in screens:
-		screens[name].visible = name == key
+	for screen_name in screens:
+		screens[screen_name].visible = screen_name == key
 	hud.visible = GameState.state in [GameState.State.PLAYING, GameState.State.PAUSED]
 
 
@@ -194,14 +197,25 @@ func set_game_over_result(new_record: bool) -> void:
 
 
 # ---------------- Online screens (waiting on Role 3) ----------------
+func show_host(address: String) -> void:
+	host_address.text = "Host IP: " + address
+	host_status.text = "Waiting for one player on port 2456..."
+	show_screen("host")
+
+func show_host_error(message: String) -> void:
+	host_status.text = message
+
+func show_connection_status(message: String) -> void:
+	connection_status.text = message
+	show_screen("connection")
+
 func _show_host() -> void:
 	var address := "No IPv4 address found"
 	for ip in IP.get_local_addresses():
 		if ip.is_valid_ip_address() and not ip.contains(":") and not ip.begins_with("127."):
 			address = ip
 			break
-	host_address.text = "Host IP: " + address
-	show_screen("host")
+	show_host(address)
 
 
 func _show_join_status() -> void:
@@ -209,5 +223,5 @@ func _show_join_status() -> void:
 	if not address.is_valid_ip_address():
 		connection_status.text = "Enter a valid host IP address."
 	else:
-		connection_status.text = "Online connection is pending implementation."
+		connection_status.text = "Connecting to %s..." % address
 	show_screen("connection")
