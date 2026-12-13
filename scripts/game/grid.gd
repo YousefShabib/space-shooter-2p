@@ -65,7 +65,7 @@ func cells_with(value: Variant) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	for i in _cells.size():
 		if _cells[i] == value:
-			out.append(Vector2i(i % cols, i / cols))
+			out.append(Vector2i(i % cols, floori(float(i) / float(cols))))
 	return out
 
 

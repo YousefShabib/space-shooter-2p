@@ -5,6 +5,7 @@ extends Area2D
 const POINTS := 10
 
 var speed := 150.0
+var network_id := 0
 ## Side-to-side sway. Enemies in the same wave share it so the formation keeps its shape.
 var wobble := 40.0
 var _dead := false

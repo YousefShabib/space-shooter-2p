@@ -13,10 +13,14 @@ const BulletScene := preload("res://scenes/game/bullet.tscn")
 @export var ship_textures: Array[Texture2D] = []
 
 var player_id := 1
+var network_id := 0
 var prefix := "p1_"
 var color := Color(0.3, 0.9, 1.0)
 var _cooldown := 0.0
 var _invuln := 0.0
+var _network_direction := Vector2.ZERO
+var _network_shoot := false
+var _network_input_age := 10.0
 
 @onready var body: Sprite2D = $Body
 @onready var engine: CPUParticles2D = $Engine
@@ -38,6 +42,14 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if Network.is_online and not Network.is_host:
+		if player_id == Network.local_player_id and GameState.state == GameState.State.PLAYING:
+			var client_dir := Input.get_vector(prefix + "left", prefix + "right", prefix + "up", prefix + "down")
+			Network.submit_player_input.rpc_id(1, client_dir, Input.is_action_pressed(prefix + "shoot"))
+		return
+	if Network.is_online and Network.is_host and player_id == 2:
+		_process_authoritative_input(delta, _network_direction, _network_shoot)
+		return
 	# Core verb 1: move
 	var dir := Input.get_vector(prefix + "left", prefix + "right", prefix + "up", prefix + "down")
 	position += dir * speed * delta
@@ -51,6 +63,35 @@ func _process(delta: float) -> void:
 		_cooldown = fire_cooldown
 
 	# Blink while invulnerable
+	if _invuln > 0.0:
+		_invuln -= delta
+		modulate.a = 0.35 if int(_invuln * 10) % 2 == 0 else 1.0
+	else:
+		modulate.a = 1.0
+
+
+func _process_authoritative_input(delta: float, dir: Vector2, shooting: bool) -> void:
+	_network_input_age += delta
+	if _network_input_age > 0.3:
+		dir = Vector2.ZERO
+		shooting = false
+	position += dir * speed * delta
+	var screen := get_viewport_rect().size
+	position = position.clamp(Vector2(20, 20), screen - Vector2(20, 20))
+	_cooldown -= delta
+	if shooting and _cooldown <= 0.0:
+		_shoot()
+		_cooldown = fire_cooldown
+	_update_invulnerability(delta)
+
+
+func set_network_input(dir: Vector2, shooting: bool) -> void:
+	_network_direction = dir.limit_length(1.0)
+	_network_shoot = shooting
+	_network_input_age = 0.0
+
+
+func _update_invulnerability(delta: float) -> void:
 	if _invuln > 0.0:
 		_invuln -= delta
 		modulate.a = 0.35 if int(_invuln * 10) % 2 == 0 else 1.0
@@ -74,9 +115,9 @@ func _on_area_entered(area: Area2D) -> void:
 
 
 ## Flying into a tile of the asteroid field: take its damage and smash it.
-func _on_body_shape_entered(body_rid: RID, body: Node2D, _body_shape: int, _local_shape: int) -> void:
-	if body.has_method("damage_for_body") and body.damage_for_body(body_rid) > 0:
-		body.break_body(body_rid)
+func _on_body_shape_entered(body_rid: RID, collider: Node2D, _body_shape: int, _local_shape: int) -> void:
+	if collider.has_method("damage_for_body") and collider.damage_for_body(body_rid) > 0:
+		collider.break_body(body_rid)
 		take_hit()
 
 

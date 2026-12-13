@@ -52,6 +52,7 @@ text = "Host IP:"
 horizontal_alignment = 1
 
 [node name="HostStatus" type="Label" parent="Center/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Online hosting is pending implementation."
 horizontal_alignment = 1

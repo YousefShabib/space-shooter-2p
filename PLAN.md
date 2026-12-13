@@ -68,11 +68,13 @@ it up. New tiles go in `space_tiles.png` and are set up in `space_tileset.tres`.
 
 ### Role 3: Multiplayer Engineer
 1. Online mode with `ENetMultiplayerPeer`: host, join, and a lobby, using the Host,
-   Join and Connection screens that already exist.
-2. Sync the players and enemies with `MultiplayerSpawner` and `MultiplayerSynchronizer`
-   (the host is authoritative over enemies and scores).
-3. Disconnect handling (the Disconnected screen) and testing with two instances on one machine.
-4. Optional: an online leaderboard backend.
+   Join and Connection screens that already exist. **Implemented** on UDP port 2456.
+2. Host-authoritative simulation: client input RPCs, authoritative collisions and
+   scoring, and serialized state snapshots for players, enemies, bullets, asteroid
+   fields, wave, lives, scores, and match state. **Implemented** with RPC snapshots.
+3. Disconnect handling and synchronized match restart. **Implemented**; two-instance
+   execution should be checked in the Godot editor using the README steps.
+4. Optional online leaderboard backend is not included.
 
 ### Role 4: AI Integration Engineer
 1. An in-game text chatbot in the AI Copilot screen, giving tips and comments on the match,

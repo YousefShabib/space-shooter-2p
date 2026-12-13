@@ -15,6 +15,7 @@ const SATELLITE_TILE := Vector2i(3, 4)
 @export var speed := 60.0
 
 var grid: Grid
+var network_id := 0
 
 
 ## Fills the grid with a few random asteroid clusters and a couple of
