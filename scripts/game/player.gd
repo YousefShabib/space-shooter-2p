@@ -44,8 +44,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Network.is_online and not Network.is_host:
 		if player_id == Network.local_player_id and GameState.state == GameState.State.PLAYING:
-			var client_dir := Input.get_vector(prefix + "left", prefix + "right", prefix + "up", prefix + "down")
-			Network.submit_player_input.rpc_id(1, client_dir, Input.is_action_pressed(prefix + "shoot"))
+			# The joining player has the keyboard to themself, so WASD and arrows both work.
+			var client_dir := Input.get_vector("p1_left", "p1_right", "p1_up", "p1_down") \
+				+ Input.get_vector("p2_left", "p2_right", "p2_up", "p2_down")
+			var client_shoot := Input.is_action_pressed("p1_shoot") or Input.is_action_pressed("p2_shoot")
+			Network.submit_player_input.rpc_id(1, client_dir.limit_length(1.0), client_shoot)
 		return
 	if Network.is_online and Network.is_host and player_id == 2:
 		_process_authoritative_input(delta, _network_direction, _network_shoot)

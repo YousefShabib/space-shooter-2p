@@ -296,11 +296,14 @@ func _apply_network_snapshot(snapshot: Dictionary) -> void:
 			if node == null:
 				continue
 			_replicas[entity_id] = node
+			if node.is_in_group("bullet"):
+				Audio.play("shoot", 0.08)
 		_apply_replica_data(node, data)
 	for entity_id in _replicas.keys():
 		if not active_ids.has(entity_id):
 			var stale = _replicas[entity_id]
 			if is_instance_valid(stale):
+				_play_removed_fx(stale)
 				stale.queue_free()
 			_replicas.erase(entity_id)
 	var scores: Array = snapshot.get("scores", [0, 0])
@@ -310,6 +313,8 @@ func _apply_network_snapshot(snapshot: Dictionary) -> void:
 			GameState.scores[id] = scores[id - 1]
 			GameState.score_changed.emit(id, GameState.scores[id])
 		if GameState.lives[id] != lives[id - 1]:
+			if lives[id - 1] < GameState.lives[id]:
+				_play_hit_fx(id)
 			GameState.lives[id] = lives[id - 1]
 			GameState.lives_changed.emit(id, GameState.lives[id])
 	var new_wave: int = snapshot.get("wave", 0)
@@ -376,3 +381,22 @@ func _apply_replica_data(node: Node, data: Dictionary) -> void:
 		node.clear()
 		for tile: Dictionary in data.get("cells", []):
 			node.set_cell(tile["cell"], tile["source"], tile["atlas"], tile["alternative"])
+
+
+## The client only mirrors the host, so it plays the hit and explosion
+## effects itself when a snapshot shows something was destroyed.
+func _play_removed_fx(node: Node) -> void:
+	if node.is_in_group("enemy") and node.position.y < get_viewport_rect().size.y:
+		Fx.explode(world, node.position, Color(1.0, 0.45, 0.35))
+		Audio.play("explosion", 0.12)
+	elif node.is_in_group("player"):
+		Fx.explode(world, node.position, node.get("color"), true)
+		Audio.play("explosion")
+
+
+func _play_hit_fx(id: int) -> void:
+	Audio.play("player_hit")
+	Fx.shake(10.0)
+	var player := world.get_node_or_null("Player%d" % id)
+	if player:
+		Fx.flash(player.get_node("Body"))
