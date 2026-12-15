@@ -42,35 +42,79 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if Network.is_online and not Network.is_host:
-		if player_id == Network.local_player_id and GameState.state == GameState.State.PLAYING:
-			# The joining player has the keyboard to themself, so WASD and arrows both work.
-			var client_dir := Input.get_vector("p1_left", "p1_right", "p1_up", "p1_down") \
-				+ Input.get_vector("p2_left", "p2_right", "p2_up", "p2_down")
-			var client_shoot := Input.is_action_pressed("p1_shoot") or Input.is_action_pressed("p2_shoot")
-			Network.submit_player_input.rpc_id(1, client_dir.limit_length(1.0), client_shoot)
-		return
-	if Network.is_online and Network.is_host and player_id == 2:
-		_process_authoritative_input(delta, _network_direction, _network_shoot)
-		return
-	# Core verb 1: move
-	var dir := Input.get_vector(prefix + "left", prefix + "right", prefix + "up", prefix + "down")
-	position += dir * speed * delta
-	var screen := get_viewport_rect().size
-	position = position.clamp(Vector2(20, 20), screen - Vector2(20, 20))
 
-	# Core verb 2: shoot
+	if Network.is_online and not Network.is_host:
+
+		if player_id == Network.local_player_id and GameState.state == GameState.State.PLAYING:
+
+			var client_dir := Vector2.ZERO
+			var client_shoot := false
+
+			if not _is_astra_open():
+
+				client_dir = Input.get_vector(
+					"p1_left", "p1_right",
+					"p1_up", "p1_down"
+				) + Input.get_vector(
+					"p2_left", "p2_right",
+					"p2_up", "p2_down"
+				)
+
+				client_shoot = (
+					Input.is_action_pressed("p1_shoot")
+					or Input.is_action_pressed("p2_shoot")
+				)
+
+			Network.submit_player_input.rpc_id(
+				1,
+				client_dir.limit_length(1.0),
+				client_shoot
+			)
+
+		return
+
+	if Network.is_online and Network.is_host and player_id == 2:
+
+		_process_authoritative_input(
+			delta,
+			_network_direction,
+			_network_shoot
+		)
+
+		return
+
+	var dir := Vector2.ZERO
+	var shooting := false
+
+	if not _is_astra_open():
+
+		dir = Input.get_vector(
+			prefix + "left",
+			prefix + "right",
+			prefix + "up",
+			prefix + "down"
+		)
+
+		shooting = Input.is_action_pressed(prefix + "shoot")
+
+	position += dir * speed * delta
+
+	var screen := get_viewport_rect().size
+
+	position = position.clamp(
+		Vector2(20, 20),
+		screen - Vector2(20, 20)
+	)
+
 	_cooldown -= delta
-	if Input.is_action_pressed(prefix + "shoot") and _cooldown <= 0.0:
+
+	if shooting and _cooldown <= 0.0:
+
 		_shoot()
+
 		_cooldown = fire_cooldown
 
-	# Blink while invulnerable
-	if _invuln > 0.0:
-		_invuln -= delta
-		modulate.a = 0.35 if int(_invuln * 10) % 2 == 0 else 1.0
-	else:
-		modulate.a = 1.0
+	_update_invulnerability(delta)
 
 
 func _process_authoritative_input(delta: float, dir: Vector2, shooting: bool) -> void:
@@ -138,3 +182,18 @@ func take_hit() -> void:
 	else:
 		Fx.flash(body)
 		_invuln = invuln_time
+func _is_astra_open() -> bool:
+	var main_scene := get_tree().current_scene
+
+	if main_scene == null:
+		return false
+
+	var ui := main_scene.get_node_or_null("UI")
+
+	if ui == null:
+		return false
+
+	if not ui.has_method("is_astra_open"):
+		return false
+
+	return ui.is_astra_open()

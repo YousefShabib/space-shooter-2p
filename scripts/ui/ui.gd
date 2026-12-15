@@ -33,6 +33,7 @@ var settings_back := "menu"
 	"game_over": $Screens/GameOver,
 }
 @onready var hud: Control = $Screens/HUD
+@onready var ai_copilot: Button = $Screens/HUD/AICopilot
 @onready var p1_score: Label = $Screens/HUD/%P1Score
 @onready var p2_score: Label = $Screens/HUD/%P2Score
 @onready var p1_lives: HBoxContainer = $Screens/HUD/%P1Lives
@@ -73,6 +74,7 @@ func _ready() -> void:
 	sfx_slider.value = GameState.sfx_volume
 	music_slider.value_changed.connect(func(_v): _on_volume_changed())
 	sfx_slider.value_changed.connect(func(_v): _on_volume_changed())
+	ai_copilot.pressed.connect(_open_online_astra)
 	refresh_hud()
 
 
@@ -117,16 +119,31 @@ func _on_action(action: String, screen: String) -> void:
 		"PlayAgain":
 			restart_requested.emit()
 		"Back":
-			show_screen(settings_back if screen == "settings" else BACK.get(screen, "menu"))
-
+			if screen == "chat" and Network.is_online:
+				if GameState.state == GameState.State.PLAYING:
+					show_screen("")
+				else:
+					show_screen("pause")
+			else:
+				show_screen(settings_back if screen == "settings" else BACK.get(screen, "menu"))
 
 # ---------------- Screens ----------------
 func show_screen(key: String) -> void:
 	current_screen = key
+
 	for screen_name in screens:
 		screens[screen_name].visible = screen_name == key
-	hud.visible = GameState.state in [GameState.State.PLAYING, GameState.State.PAUSED]
 
+	hud.visible = GameState.state in [
+		GameState.State.PLAYING,
+		GameState.State.PAUSED
+	]
+
+	ai_copilot.visible = (
+		Network.is_online
+		and GameState.state == GameState.State.PLAYING
+		and key == ""
+	)
 
 func _on_state_changed(new_state: int) -> void:
 	if new_state == GameState.State.MENU:
@@ -221,7 +238,18 @@ func _show_host() -> void:
 func _show_join_status() -> void:
 	var address := ip_input.text.strip_edges()
 	if not address.is_valid_ip_address():
-		connection_status.text = "Enter a valid host IP address."
+		connection_status.text = "Enter a valid host IPaddress."
 	else:
 		connection_status.text = "Connecting to %s..." % address
 	show_screen("connection")
+func _open_online_astra() -> void:
+	if Network.is_online and GameState.state == GameState.State.PLAYING:
+		show_screen("chat")
+
+
+func is_astra_open() -> bool:
+	return current_screen == "chat"
+
+
+func reset_astra_conversations() -> void:
+	screens["chat"].reset_conversations()
