@@ -146,6 +146,7 @@ func _on_server_disconnected() -> void:
 func start_game() -> void:
 	_clear_world()
 	GameState.reset_match()
+	ui.reset_astra_conversations()
 	_next_network_id = 3
 	_replicas.clear()
 	var size := get_viewport_rect().size

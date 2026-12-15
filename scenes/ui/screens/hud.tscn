@@ -147,3 +147,16 @@ theme_type_variation = &"TitleLabel"
 text = "WAVE 1"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AICopilot" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 65.0
+offset_right = 100.0
+offset_bottom = 105.0
+grow_horizontal = 2
+focus_mode = 0
+text = "AI Copilot"
