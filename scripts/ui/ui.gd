@@ -238,7 +238,7 @@ func _show_host() -> void:
 func _show_join_status() -> void:
 	var address := ip_input.text.strip_edges()
 	if not address.is_valid_ip_address():
-		connection_status.text = "Enter a valid host IPaddress."
+		connection_status.text = "Enter a valid host IP address."
 	else:
 		connection_status.text = "Connecting to %s..." % address
 	show_screen("connection")

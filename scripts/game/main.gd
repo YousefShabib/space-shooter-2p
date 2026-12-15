@@ -66,7 +66,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_resume()
 			else:
 				ui.show_screen("pause")
-		elif event.is_action_pressed("to_menu"):
+		# Typing M in the chat must not leave the match.
+		elif event.is_action_pressed("to_menu") and not ui.is_astra_open():
 			_return_to_menu()
 	elif s == GameState.State.GAME_OVER:
 		if event.is_action_pressed("restart"):
