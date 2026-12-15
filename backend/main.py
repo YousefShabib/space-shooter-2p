@@ -121,12 +121,18 @@ cache_misses = 0
 
 # Only general, non-personal questions are cached
 CACHEABLE_QUESTIONS = {
-    "who are you?",
-    "what is astra?",
-    "what can you do?",
-    "how can players work together?",
-    "give me general gameplay tips."
+    "who are you",
+    "what is astra",
+    "what can you do",
+    "how can players work together",
+    "give me general gameplay tips"
 }
+
+
+def normalize_question(message: str) -> str:
+
+    # Ignore case, extra spaces and ending punctuation
+    return " ".join(message.lower().split()).rstrip("?!. ")
 
 
 def create_cache_key(message: str):
@@ -412,18 +418,17 @@ async def chat(
     # CHECK CACHE
     # =========================
 
-    # Cache only general questions without personal history
-    use_cache = (
-        not request.history
-        and request.game_context is None
-        and user_message.lower() in CACHEABLE_QUESTIONS
-    )
+    # The game sends its context with every message, so general questions
+    # are recognized by their text. They are answered without the context
+    # or history, which keeps player data out of the shared cache.
+    question = normalize_question(user_message)
+    use_cache = question in CACHEABLE_QUESTIONS
 
     cache_key = None
 
     if use_cache:
 
-        cache_key = create_cache_key(user_message)
+        cache_key = create_cache_key(question)
 
         cached_reply = get_cached_response(cache_key)
 
@@ -464,7 +469,7 @@ async def chat(
 
 
     # Include the latest game context
-    if request.game_context is not None:
+    if request.game_context is not None and not use_cache:
         context_data = request.game_context.model_dump(exclude_none=True)
         context_json = json.dumps(context_data, ensure_ascii=False, indent=2)
 
@@ -485,12 +490,14 @@ async def chat(
         )
 
     # Include conversation memory
-    for item in request.history:
+    if not use_cache:
 
-        messages.append({
-            "role": item.role,
-            "content": item.content
-        })
+        for item in request.history:
+
+            messages.append({
+                "role": item.role,
+                "content": item.content
+            })
 
     # Include the current player message
     messages.append({
