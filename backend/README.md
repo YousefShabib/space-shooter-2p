@@ -102,3 +102,36 @@ Masa Jaara
 AI / LLM Integration – Group 7
 
 Space Shooter 2P
+## Local LLM Integration
+
+ASTRA now supports local AI inference using Ollama and Qwen 2.5 (1.5B), eliminating the mandatory dependency on external AI services.
+
+### Setup
+
+1. Install Ollama from https://ollama.com/download.
+2. Download the model using `ollama pull qwen2.5:1.5b`.
+3. Configure the backend `.env` file.
+4. Start Ollama and the FastAPI backend.
+5. Launch the game and open ASTRA.
+
+### AI Provider Modes
+
+- `ollama`: Local AI inference without an external API key.
+- `groq`: Cloud-based AI inference.
+- `hybrid`: Local inference with Groq as a fallback.
+
+### Verified Features
+
+- Local model inference.
+- Integration with Godot and FastAPI.
+- Game context awareness.
+- Conversation memory.
+- AI responses without a Groq API key.
+- English and basic Arabic responses.
+
+### Current Limitations
+
+- Arabic response quality is limited by the lightweight model.
+- Response speed depends on hardware.
+- Hybrid fallback and remote model hosting require further testing.
+- Ollama and model weights must be installed separately.
