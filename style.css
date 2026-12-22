@@ -99,6 +99,12 @@ code{color:#ffb59a;overflow-wrap:anywhere}
 .challenge-list{margin-top:20px}
 .challenge-list article{display:flex;gap:22px;border-top:1px solid var(--line);padding:18px 0}
 .challenge-list b{padding-top:4px}
+.challenge-group{border-top:1px solid var(--line);padding:22px 0}
+.challenge-group h3{color:var(--accent-light);font-size:24px}
+.challenge-group ul{margin:14px 0 0;padding-inline-start:24px}
+.challenge-group li{padding:5px 0 10px}
+.challenge-group li::marker{color:var(--accent)}
+.challenge-group li p{margin-top:3px}
 footer{border-top:1px solid var(--line);margin-top:75px;background:#100e18}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0;flex-wrap:wrap}
 .footer-links{display:flex;gap:20px;font-size:14px;color:var(--muted)}

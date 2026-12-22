@@ -153,12 +153,22 @@
       <div class="section-kicker"><span>07</span> / DEVELOPMENT NOTES</div>
       <h2>Challenges &amp; solutions</h2>
       <div class="challenge-list">
-        <article><b>01</b><div><h3>Keeping multiplayer in sync</h3><p>The host runs the simulation and sends state snapshots to the client.</p></div></article>
-        <article><b>02</b><div><h3>Handling player disconnects</h3><p>When a player leaves, the game clears the match state and shows a disconnected screen so the remaining player can return to the menu.</p></div></article>
-        <article><b>03</b><div><h3>Restarting both players together</h3><p>The host handles restart requests and tells both game instances to start a fresh match with reset scores, lives, and waves.</p></div></article>
-        <article><b>04</b><div><h3>Personalizing AI responses</h3><p>ASTRA receives live mission context and maintains separate conversation histories for each player.</p></div></article>
-        <article><b>05</b><div><h3>Handling service failures</h3><p>The backend limits request rates and caches responses, while the client handles timeouts and errors.</p></div></article>
-        <article><b>06</b><div><h3>Separating player input</h3><p>Local input is suppressed while a player interacts with the assistant.</p></div></article>
+        <div class="challenge-group">
+          <h3>Multiplayer</h3>
+          <ul>
+            <li><strong>Keeping multiplayer in sync</strong><p>The host runs the simulation and sends state snapshots to the client.</p></li>
+            <li><strong>Handling player disconnects</strong><p>When a player leaves, the game clears the match state and shows a disconnected screen so the remaining player can return to the menu.</p></li>
+            <li><strong>Restarting both players together</strong><p>The host handles restart requests and tells both game instances to start a fresh match with reset scores, lives, and waves.</p></li>
+          </ul>
+        </div>
+        <div class="challenge-group">
+          <h3>AI integration</h3>
+          <ul>
+            <li><strong>Personalizing AI responses</strong><p>ASTRA receives live mission context and maintains separate conversation histories for each player.</p></li>
+            <li><strong>Handling service failures</strong><p>The backend limits request rates and caches responses, while the client handles timeouts and errors.</p></li>
+            <li><strong>Separating player input</strong><p>Local input is suppressed while a player interacts with the assistant.</p></li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>

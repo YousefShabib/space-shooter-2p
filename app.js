@@ -201,6 +201,7 @@ const translations = {
   'Project contributor · role to be added':'مساهم في المشروع · سيضاف الدور لاحقاً',
   'Team portraits and individual roles can be updated when the crew details are available.':'ستضاف صور الفريق والأدوار الفردية عند توفرها.',
   '/ DEVELOPMENT NOTES':'/ ملاحظات التطوير', 'Challenges & solutions':'التحديات والحلول',
+  'Multiplayer':'اللعب الجماعي', 'AI integration':'دمج الذكاء الاصطناعي',
   'Keeping multiplayer in sync':'مزامنة اللاعبين', 'The host runs the simulation and sends state snapshots to the client.':'يشغّل المضيف المحاكاة ويرسل تحديثات الحالة إلى اللاعب الآخر.',
   'Handling player disconnects':'التعامل مع انقطاع اللاعب',
   'When a player leaves, the game clears the match state and shows a disconnected screen so the remaining player can return to the menu.':'عند مغادرة لاعب، تمسح اللعبة حالة المباراة وتعرض شاشة الانقطاع ليتمكن اللاعب الآخر من العودة للقائمة.',
