@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0b13">
+  <meta name="description" content="Space Shooter 2P — a cooperative arcade space adventure built with Godot.">
+  <title>Space Shooter 2P — Group 07</title>
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 48 48"><path d="M24 2 43 13v22L24 46 5 35V13z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m24 8 5 16 9 9-10-3-4-9-4 9-10 3 9-9z" fill="currentColor"/><path d="m21 33 3 7 3-7" fill="currentColor"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M2 4.5 11 3v8H2zm11-1.8L22 1v10h-9zM2 13h9v8l-9-1.5zm11 0h9v10l-9-1.7z"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.4 12.6c0-2 1.6-3 1.7-3.1-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.6 2.2 2.8 2.1 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.1.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.8zM15.2 6.4c.6-.8 1.1-1.8 1-2.9-1 .1-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.8-1.4z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 4 13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="co-op" viewBox="0 0 24 24"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-1a3.5 3.5 0 1 0 0-7M2 21v-2a6 6 0 0 1 12 0v2m2-8a5 5 0 0 1 6 5v3"/></symbol>
+    <symbol id="waves" viewBox="0 0 24 24"><path d="m2 8 5-4 5 4 5-4 5 4M2 14l5-4 5 4 5-4 5 4M2 20l5-4 5 4 5-4 5 4"/></symbol>
+    <symbol id="rocks" viewBox="0 0 24 24"><path d="m7 3 9-1 6 7-3 10-10 3-7-8 2-7zM7 3l4 6 7 2 4-2M11 9l-2 8 0 5m0-5 10 2"/></symbol>
+    <symbol id="score" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></symbol>
+    <symbol id="keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m3 0h2m3 0h2m2 0h1M5 12h2m3 0h2m3 0h2m2 0h1m-12 4h10"/></symbol>
+    <symbol id="astra-icon" viewBox="0 0 24 24"><path d="M12 2v3m-7 1 2 2m12-2-2 2M4 12H2m20 0h-2M7 19l-2 2m12-2 2 2m-7-3v4"/><circle cx="12" cy="12" r="6"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="Space Shooter 2P home">
+        <svg class="brand-mark"><use href="#mark"/></svg>
+        <span>SPACE<span class="brand-accent">DUO</span><small>ARCADE / 07</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#features">Features</a><a href="#demo">Flight practice</a><a href="#gameplay">Gameplay</a><a href="#astra">AI Copilot</a><a href="#team">Team</a>
+      </nav>
+      <div class="header-actions">
+        <button id="language" class="language" type="button" aria-label="Switch language to Arabic">العربية</button>
+        <a class="nav-download" href="#download"><svg><use href="#down"/></svg> Get the game</a>
+      </div>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="flight-stage">
+        <div class="stage-hud" aria-hidden="true"><span><i></i> FLIGHT SIM</span><span>SECTOR / 07</span></div>
+        <div class="flight-ring" aria-hidden="true"></div>
+        <img class="pilot pilot-main" src="media/pilot.svg" alt="">
+        <img class="pilot pilot-wing" src="media/pilot.svg" alt="">
+        <div class="formation" role="group" aria-label="Flight formation">
+          <span>Formation</span>
+          <button type="button" data-formation="solo" aria-pressed="false">Solo</button>
+          <button type="button" data-formation="duo" aria-pressed="true">Duo</button>
+        </div>
+      </div>
+      <div class="container hero-content">
+        <div class="eyebrow"><span class="signal-dot"></span> GODOT ARCADE PROJECT <span class="eyebrow-line"></span> GROUP 07</div>
+        <h1>SPACE<br>SHOOTER <span>2P</span></h1>
+        <p class="tagline">Two pilots. One galaxy.</p>
+        <p class="intro">Team up for a fast-paced arcade space adventure. Survive escalating waves, navigate asteroid fields, and bring ASTRA along as your AI mission assistant.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#download"><svg><use href="#down"/></svg> Download game</a>
+          <a class="button secondary" href="#gameplay"><svg><use href="#play"/></svg> Watch gameplay</a>
+        </div>
+      </div>
+    </section>
+    <div class="spec-bar">
+      <div class="container specs">
+        <div><span class="spec-icon">✳</span><span><small>GENRE</small>Arcade shooter</span></div>
+        <div><span class="spec-icon">◈</span><span><small>PLAYERS</small>1–2 players</span></div>
+        <div><span class="spec-icon">⌘</span><span><small>PLATFORMS</small>Windows &amp; macOS</span></div>
+        <div><span class="spec-icon">◎</span><span><small>ENGINE</small>Godot 4</span></div>
+      </div>
+    </div>
+    <section id="download" class="section container">
+      <div class="section-kicker"><span>01</span> / DOWNLOAD</div>
+      <div class="download-panel">
+        <div><h2>Ready for launch?</h2><p>Choose your platform and download the desktop build.</p></div>
+        <div class="download-actions">
+          <a class="platform" href="downloads/SpaceDuo-Windows.zip" download><svg><use href="#win"/></svg><span><small>DOWNLOAD FOR</small>Windows</span><svg class="end"><use href="#down"/></svg></a>
+          <a class="platform" href="downloads/SpaceDuo-macOS.zip" download><svg><use href="#apple"/></svg><span><small>DOWNLOAD FOR</small>macOS</span><svg class="end"><use href="#down"/></svg></a>
+        </div>
+      </div>
+      <p class="note">Extract your ZIP, then open the game. ASTRA requires the backend service described below.</p>
+    </section>
+    <section id="features" class="section container">
+      <div class="section-kicker"><span>02</span> / GAME FEATURES</div>
+      <h2>Built for the flight</h2>
+      <p class="section-lead">An arcade loop designed for solo runs and co-op sessions.</p>
+      <div class="feature-grid">
+        <article><div class="feature-top"><svg><use href="#co-op"/></svg><b>01 /</b></div><h3>Solo &amp; co-op</h3><p>Play alone, share a keyboard locally, or connect to a hosted multiplayer match.</p></article>
+        <article><div class="feature-top"><svg><use href="#waves"/></svg><b>02 /</b></div><h3>Escalating waves</h3><p>Face changing enemy formations as the pace increases across waves.</p></article>
+        <article><div class="feature-top"><svg><use href="#rocks"/></svg><b>03 /</b></div><h3>Asteroid fields</h3><p>Navigate scrolling terrain that adds hazards to the playfield.</p></article>
+        <article><div class="feature-top"><svg><use href="#score"/></svg><b>04 /</b></div><h3>Arcade scoring</h3><p>Track individual scores, lives, and your saved high score.</p></article>
+        <article><div class="feature-top"><svg><use href="#keys"/></svg><b>05 /</b></div><h3>Keyboard controls</h3><p>Player 1 uses WASD and Space. Player 2 uses arrow keys and Enter.</p></article>
+        <article><div class="feature-top"><svg><use href="#astra-icon"/></svg><b>06 /</b></div><h3>Mission assistant</h3><p>Ask ASTRA for context-aware guidance from the AI Copilot screen.</p></article>
+      </div>
+    </section>
+    <section id="demo" class="section container">
+      <div class="section-kicker"><span>03</span> / FLIGHT PRACTICE</div>
+      <h2>Explore the flight deck</h2>
+      <p class="section-lead">Try a browser preview of the asteroid field. Start the flight and steer your ship.</p>
+      <div class="practice">
+        <div class="practice-header"><span><i class="signal-dot"></i> FIELD SIMULATOR</span><span id="flight-time">00:00</span></div>
+        <canvas id="flight-canvas" width="1000" height="310" tabindex="0" aria-label="Flight practice. Start, then use arrow keys or drag to steer."></canvas>
+        <div class="practice-controls"><p>Use arrow keys or drag across the field to steer.</p><div class="practice-buttons"><button id="reset-flight" type="button" hidden>Reset</button><button id="start-flight" type="button">Start flight</button></div></div>
+      </div>
+    </section>
+    <section id="gameplay" class="section container">
+      <div class="section-kicker"><span>04</span> / GAMEPLAY DEMO</div>
+      <h2>See the game in action</h2>
+      <p class="section-lead">A recorded multiplayer gameplay session.</p>
+      <div class="video-frame"><video controls playsinline preload="metadata" poster="media/gameplay-poster.jpg" src="media/gameplay.mp4">Your browser does not support video playback.</video></div>
+      <p class="note">Gameplay recording · 25 seconds</p>
+      <div class="chapters" aria-label="Video timeline">
+        <button type="button" data-time="0">Start · 0:00</button>
+        <button type="button" data-time="8">Middle · 0:08</button>
+        <button type="button" data-time="16">Finish · 0:16</button>
+      </div>
+    </section>
+    <section id="astra" class="section container">
+      <div class="section-kicker"><span>05</span> / AI INTEGRATION</div>
+      <div class="astra-panel">
+        <div><div class="mini-label">✳ &nbsp; MISSION ASSISTANT</div><h2>Meet ASTRA</h2>
+          <p>ASTRA uses GPT-OSS-20B through the Groq API. The Godot client sends mission context to a Python FastAPI backend, including the current wave, score, lives, and enemy count.</p>
+          <p>Open AI Copilot from the pause menu in solo or local play, or from the in-game button in online play. ASTRA uses that context to offer relevant guidance.</p>
+          <details><summary>Set up the AI backend</summary><p>In the project’s <code>backend</code> folder, install the requirements in a Python virtual environment, copy <code>.env.example</code> to <code>.env</code>, and set your Groq API key. Start the service with <code>uvicorn main:app --host 0.0.0.0 --port 8000</code>. The game defaults to the local service. Separate devices need an accessible backend address.</p></details>
+        </div>
+        <div class="telemetry" aria-label="Illustration of ASTRA context"><div class="telemetry-head"><span class="signal-dot"></span> ASTRA / CONTEXT</div><img class="astra-core" src="media/astra-core.svg" alt="" loading="lazy"><div><span>MODEL</span><strong>GPT-OSS-20B</strong></div><div><span>PROVIDER</span><strong>Groq</strong></div><div><span>INPUT</span><strong>Mission telemetry</strong></div><div><span>INTERFACE</span><strong>Godot → FastAPI</strong></div></div>
+      </div>
+        <div class="ai-demo"><h3>AI demo</h3><div class="media-placeholder"><span>✳</span><div><strong>ASTRA recording pending</strong><p>A short recording of the assistant in action will appear here.</p></div></div></div>
+    </section>
+    <section id="team" class="section container">
+      <div class="section-kicker"><span>06</span> / THE TEAM</div>
+      <h2>Mission crew</h2>
+      <div class="team-grid">
+        <article class="member"><div class="portrait"><img src="media/astronaut.svg" alt="" loading="lazy"><span>01 / 07</span></div><h3>Masa Jaara</h3><p>AI / LLM Integration</p></article>
+        <article class="member"><div class="portrait cyan"><img src="media/astronaut.svg" alt="" loading="lazy"><span>02 / 07</span></div><h3>Yousef Shabib</h3><p>Project contributor · role to be added</p></article>
+        <article class="member"><div class="portrait violet"><img src="media/astronaut.svg" alt="" loading="lazy"><span>03 / 07</span></div><h3>Yaqoob Hanbali</h3><p>Project contributor · role to be added</p></article>
+      </div>
+      <p class="note">Team portraits and individual roles can be updated when the crew details are available.</p>
+    </section>
+    <section id="challenges" class="section container">
+      <div class="section-kicker"><span>07</span> / DEVELOPMENT NOTES</div>
+      <h2>Challenges &amp; solutions</h2>
+      <div class="challenge-list">
+        <article><b>01</b><div><h3>Keeping multiplayer in sync</h3><p>The host runs the simulation and sends state snapshots to the client.</p></div></article>
+        <article><b>02</b><div><h3>Personalizing AI responses</h3><p>ASTRA receives live mission context and maintains separate conversation histories for each player.</p></div></article>
+        <article><b>03</b><div><h3>Handling service failures</h3><p>The backend limits request rates and caches responses, while the client handles timeouts and errors.</p></div></article>
+        <article><b>04</b><div><h3>Separating player input</h3><p>Local input is suppressed while a player interacts with the assistant.</p></div></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><a class="brand" href="#top"><svg class="brand-mark"><use href="#mark"/></svg><span>SPACE<span class="brand-accent">DUO</span><small>ARCADE / 07</small></span></a><div class="footer-links"><a href="https://github.com/YousefShabib/space-shooter-2p">GitHub repository ↗</a><a href="#download">Downloads</a><a href="#team">Team</a></div><p>Group 07 · Godot game project</p></div><div class="container footer-meta">Course and team contact details to be added.</div></footer>
+</body>
+</html>

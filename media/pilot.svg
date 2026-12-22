@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-190 -215 380 500"><defs>
+ <radialGradient id="space"><stop stop-color="#422044" /><stop offset=".48" stop-color="#22132f" /><stop offset="1" stop-color="#0e0b18" /></radialGradient>
+ <radialGradient id="planet" cx=".33" cy=".16" r=".83"><stop stop-color="#ffbf82" /><stop offset=".19" stop-color="#d66b56" /><stop offset=".42" stop-color="#863b55" /><stop offset=".73" stop-color="#392342" /><stop offset="1" stop-color="#151323" /></radialGradient>
+ <linearGradient id="rim" x2=".3" y2="1"><stop stop-color="#ffe2a5" /><stop offset=".4" stop-color="#ff8157" /><stop offset="1" stop-color="#9e4d77" stop-opacity="0" /></linearGradient>
+ <linearGradient id="hull" x2=".8" y2="1"><stop stop-color="#fff2de" /><stop offset=".22" stop-color="#d8c1bc" /><stop offset=".48" stop-color="#82778f" /><stop offset=".7" stop-color="#4c4564" /><stop offset="1" stop-color="#27243e" /></linearGradient>
+ <linearGradient id="lightHull" x2="1" y2=".9"><stop stop-color="#fff1d2" /><stop offset=".4" stop-color="#c4acb0" /><stop offset="1" stop-color="#74627e" /></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#91e4e7" /><stop offset=".27" stop-color="#486888" /><stop offset=".62" stop-color="#292b4d" /><stop offset="1" stop-color="#18172b" /></linearGradient>
+ <linearGradient id="trail" x2="0" y2="1"><stop stop-color="#fff2a6" /><stop offset=".25" stop-color="#ff8753" stop-opacity=".85" /><stop offset="1" stop-color="#ef4176" stop-opacity="0" /></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="15" /></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".025 .075" numOctaves="4" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+ <clipPath id="ball"><circle cx="810" cy="660" r="385" /></clipPath>
+</defs>
+<g>
+ <g filter="url(#blur)" opacity=".9"><path d="M-73 102v95M73 102v95" stroke="#ff6147" stroke-width="22" /></g>
+ <path d="m-86 99 14 160 15-160zm143 0 15 160 14-160z" fill="url(#trail)" />
+ <path d="m-40 48-102 71-12-8 38-87 52-60 31-33zm80 0 102 71 12-8-38-87-52-60-31-33z" fill="#272239" stroke="#aa8791" stroke-width="2" />
+ <path d="m-43 28-106 80 39-86 61-65zm86 0 106 80-39-86-61-65z" fill="url(#hull)" stroke="#ccb0a7" stroke-width="1.5" />
+ <path d="m-48 0-70 64 22-44 48-49zm96 0 70 64-22-44-48-49z" fill="#776681" />
+ <path d="m-140 96 43-32-12 22-37 27zm280 0-43-32 12 22 37 27z" fill="#e57c55" />
+ <path d="m-88 34-14 76 10 12 28-4 9-80zm176 0 14 76-10 12-28-4-9-80z" fill="#4b405d" stroke="#b69aa2" stroke-width="2" />
+ <path d="m-82 31-11 69 29 5 6-65zm164 0 11 69-29 5-6-65z" fill="url(#lightHull)" />
+ <path d="m-92 102 29 5-4 12-24-3zm184 0-29 5 4 12 24-3z" fill="#ff995f" />
+ <path d="M0-196 28-128 45-45 40 43 24 104 0 124-24 104-40 43-45-45-28-128z" fill="url(#hull)" stroke="#d5b6aa" stroke-width="2" />
+ <path d="M0-196 0-105-25-59-35 30-45-45-28-128z" fill="url(#lightHull)" />
+ <path d="M0-196 28-128 45-45 40 43 17 78 26-53 0-105z" fill="#625371" />
+ <path d="M0-145 20-102 22-58 0-34-22-58-20-102z" fill="#211f39" stroke="#b59aa4" stroke-width="3" />
+ <path d="M0-139 15-102 16-64 0-46-16-64-15-102z" fill="url(#glass)" />
+ <path d="m-4-126-9 28 1 25 6-10z" fill="#a6d5d5" opacity=".6" />
+ <path d="m0-32 14 18-3 66L0 78-11 52-14-14z" fill="#9a8294" stroke="#c6a5a4" />
+ <path d="M-8 8H8M-8 18H8M-7 28H7" stroke="#493d5e" stroke-width="3" />
+ <path d="m-24 83 24 16 24-16-5 23-19 15-19-15z" fill="#332d49" />
+ <path d="m-13 104 13 9 13-9-4 11-9 7-9-7z" fill="#ff8c52" />
+ <g stroke="#302840" fill="none" stroke-width="2" opacity=".8"><path d="m-37-29 9 12-3 47 10 26m58-85-9 12 3 47-10 26M-104 30l28-25m180 25L76 5" /></g>
+ <g fill="#ff9b68"><path d="m-35 4 5 4-1 19-5-6zm70 0-5 4 1 19 5-6z" /></g>
+</g>
+</svg>

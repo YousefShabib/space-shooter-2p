@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150">
+<defs>
+ <radialGradient id="g"><stop stop-color="#ffb58e"/><stop offset=".35" stop-color="#b96176"/><stop offset=".75" stop-color="#542f56"/><stop offset="1" stop-color="#21172d"/></radialGradient>
+ <clipPath id="c"><circle cx="180" cy="74" r="57"/></clipPath>
+ <radialGradient id="halo"><stop stop-color="#ff805e" stop-opacity=".35"/><stop offset="1" stop-color="#ff805e" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="180" cy="76" rx="145" ry="72" fill="url(#halo)"/>
+<g fill="none" stroke="#ed9c8a" opacity=".45"><ellipse cx="180" cy="74" rx="114" ry="30" transform="rotate(-15 180 74)"/><ellipse cx="180" cy="74" rx="128" ry="38" transform="rotate(15 180 74)" stroke-dasharray="3 5"/></g>
+<circle cx="180" cy="74" r="57" fill="url(#g)" stroke="#f2a98c"/>
+<g clip-path="url(#c)" fill="none" stroke="#f3b39e" opacity=".52">
+ <ellipse cx="180" cy="74" rx="13" ry="57"/><ellipse cx="180" cy="74" rx="32" ry="57"/><ellipse cx="180" cy="74" rx="48" ry="57"/>
+ <path d="M120 74h120M125 54q55 20 110 0M125 94q55-20 110 0M136 35q44 20 88 0M136 113q44-20 88 0"/>
+</g>
+<g fill="#ffd5ae"><circle cx="80" cy="99" r="3"/><circle cx="273" cy="42" r="3"/><circle cx="180" cy="17" r="2"/></g>
+</svg>
