@@ -154,12 +154,12 @@
       <h2>Challenges &amp; solutions</h2>
       <div class="challenge-list">
         <div class="challenge-group">
-          <h3>Multiplayer</h3>
-          <ol class="multiplayer-challenges">
-            <li><b>01</b><div><h4>Keeping multiplayer in sync</h4><p>The host runs the simulation and sends state snapshots to the client.</p></div></li>
-            <li><b>02</b><div><h4>Handling player disconnects</h4><p>When a player leaves, the game clears the match state and shows a disconnected screen so the remaining player can return to the menu.</p></div></li>
-            <li><b>03</b><div><h4>Restarting both players together</h4><p>The host handles restart requests and tells both game instances to start a fresh match with reset scores, lives, and waves.</p></div></li>
-          </ol>
+          <div class="challenge-group-title"><b>01</b><h3>Multiplayer</h3></div>
+          <ul>
+            <li><strong>Keeping multiplayer in sync</strong><p>The host runs the simulation and sends state snapshots to the client.</p></li>
+            <li><strong>Handling player disconnects</strong><p>When a player leaves, the game clears the match state and shows a disconnected screen so the remaining player can return to the menu.</p></li>
+            <li><strong>Restarting both players together</strong><p>The host handles restart requests and tells both game instances to start a fresh match with reset scores, lives, and waves.</p></li>
+          </ul>
         </div>
         <article><b>02</b><div><h3>Personalizing AI responses</h3><p>ASTRA receives live mission context and maintains separate conversation histories for each player.</p></div></article>
         <article><b>03</b><div><h3>Handling service failures</h3><p>The backend limits request rates and caches responses, while the client handles timeouts and errors.</p></div></article>
