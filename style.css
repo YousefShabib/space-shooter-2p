@@ -87,6 +87,7 @@ code{color:#ffb59a;overflow-wrap:anywhere}
 .telemetry>div:not(:first-child){display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 0;font-size:13px}
 .telemetry span:not(.signal-dot){color:var(--muted);font-size:10px;letter-spacing:1px}
 .ai-demo{margin-top:20px}
+.ai-demo .video-frame{margin-top:16px}
 .media-placeholder{margin-top:12px;display:flex;align-items:center;gap:16px;border:1px dashed #594252;border-radius:10px;background:#17121e;padding:20px;color:var(--muted);font-size:14px}
 .media-placeholder>span{font-size:28px;color:var(--accent)}
 .media-placeholder strong{color:var(--text)}

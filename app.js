@@ -22,6 +22,9 @@ document.querySelectorAll('[data-formation]').forEach(button => {
 });
 
 const video = document.querySelector('video');
+document.querySelectorAll('video').forEach(player => player.addEventListener('play', () => {
+  document.querySelectorAll('video').forEach(other => {if (other !== player) other.pause();});
+}));
 const chapters = [...document.querySelectorAll('[data-time]')];
 chapters.forEach(button => button.addEventListener('click', () => {
   video.currentTime = Number(button.dataset.time);
@@ -182,6 +185,9 @@ const translations = {
   'Resume flight':'تابع الرحلة', 'Reset':'إعادة ضبط',
   '/ GAMEPLAY DEMO':'/ فيديو اللعب', 'See the game in action':'شاهد اللعبة أثناء التشغيل', 'A recorded multiplayer gameplay session.':'تسجيل لجلسة لعب متعددة اللاعبين.',
   'Gameplay recording · 25 seconds':'تسجيل اللعب · 25 ثانية', 'Start · 0:00':'البداية · 0:00', 'Middle · 0:08':'المنتصف · 0:08', 'Finish · 0:16':'النهاية · 0:16',
+  'Gameplay recording · 36 seconds':'تسجيل اللعب · 36 ثانية', 'Middle · 0:12':'المنتصف · 0:12', 'Finish · 0:24':'النهاية · 0:24',
+  'Watch ASTRA respond to mission questions inside the game.':'شاهد ASTRA يجيب عن أسئلة المهمة داخل اللعبة.',
+  'ASTRA demonstration · 42 seconds':'عرض ASTRA · 42 ثانية',
   '/ AI INTEGRATION':'/ دمج الذكاء الاصطناعي', 'MISSION ASSISTANT':'مساعد المهمة', 'Meet ASTRA':'تعرّف على ASTRA',
   'ASTRA uses GPT-OSS-20B through the Groq API. The Godot client sends mission context to a Python FastAPI backend, including the current wave, score, lives, and enemy count.':'يستخدم ASTRA نموذج GPT-OSS-20B عبر Groq. يرسل تطبيق Godot معلومات المهمة إلى خادم FastAPI بلغة Python، بما فيها الموجة والنقاط والحياة وعدد الأعداء.',
   'Open AI Copilot from the pause menu in solo or local play, or from the in-game button in online play. ASTRA uses that context to offer relevant guidance.':'افتح المساعد من قائمة الإيقاف في اللعب الفردي والمحلي، أو من الزر داخل اللعبة عند اللعب عبر الشبكة. يستخدم ASTRA معلومات المهمة لتقديم إرشادات مناسبة.',
