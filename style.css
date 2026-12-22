@@ -101,6 +101,9 @@ code{color:#ffb59a;overflow-wrap:anywhere}
 .challenge-list b{padding-top:4px}
 .challenge-group{border-top:1px solid var(--line);padding:18px 0}
 .challenge-group h3{color:var(--text);font-size:21px}
+.multiplayer-challenge ul{margin:12px 0 0;padding-inline-start:20px}
+.multiplayer-challenge li{padding:4px 0 8px}
+.multiplayer-challenge li p{margin-top:4px}
 .challenge-group ul{margin:14px 0 0;padding-inline-start:24px}
 .challenge-group li{padding:5px 0 10px}
 .challenge-group li::marker{color:var(--accent)}
