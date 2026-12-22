@@ -154,9 +154,11 @@
       <h2>Challenges &amp; solutions</h2>
       <div class="challenge-list">
         <article><b>01</b><div><h3>Keeping multiplayer in sync</h3><p>The host runs the simulation and sends state snapshots to the client.</p></div></article>
-        <article><b>02</b><div><h3>Personalizing AI responses</h3><p>ASTRA receives live mission context and maintains separate conversation histories for each player.</p></div></article>
-        <article><b>03</b><div><h3>Handling service failures</h3><p>The backend limits request rates and caches responses, while the client handles timeouts and errors.</p></div></article>
-        <article><b>04</b><div><h3>Separating player input</h3><p>Local input is suppressed while a player interacts with the assistant.</p></div></article>
+        <article><b>02</b><div><h3>Handling player disconnects</h3><p>When a player leaves, the game clears the match state and shows a disconnected screen so the remaining player can return to the menu.</p></div></article>
+        <article><b>03</b><div><h3>Restarting both players together</h3><p>The host handles restart requests and tells both game instances to start a fresh match with reset scores, lives, and waves.</p></div></article>
+        <article><b>04</b><div><h3>Personalizing AI responses</h3><p>ASTRA receives live mission context and maintains separate conversation histories for each player.</p></div></article>
+        <article><b>05</b><div><h3>Handling service failures</h3><p>The backend limits request rates and caches responses, while the client handles timeouts and errors.</p></div></article>
+        <article><b>06</b><div><h3>Separating player input</h3><p>Local input is suppressed while a player interacts with the assistant.</p></div></article>
       </div>
     </section>
   </main>
