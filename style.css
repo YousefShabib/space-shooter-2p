@@ -105,6 +105,10 @@ code{color:#ffb59a;overflow-wrap:anywhere}
 .challenge-group li{padding:5px 0 10px}
 .challenge-group li::marker{color:var(--accent)}
 .challenge-group li p{margin-top:3px}
+.multiplayer-challenges{list-style:none;margin:14px 0 0;padding:0}
+.challenge-group .multiplayer-challenges li{display:flex;gap:22px;border-top:1px solid var(--line);padding:18px 0}
+.multiplayer-challenges h4{font-size:21px;line-height:1.16;letter-spacing:-.025em;margin:0}
+.challenge-group .multiplayer-challenges li p{font-size:15px;margin-top:8px}
 footer{border-top:1px solid var(--line);margin-top:75px;background:#100e18}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0;flex-wrap:wrap}
 .footer-links{display:flex;gap:20px;font-size:14px;color:var(--muted)}
