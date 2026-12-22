@@ -19,6 +19,10 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
+AI_PROVIDER = os.getenv("ASTRA_PROVIDER", "hybrid").lower()
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b")
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
+
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 logging.basicConfig(level=logging.INFO)
@@ -28,7 +32,7 @@ logger = logging.getLogger(__name__)
 app = FastAPI(
     title="ASTRA AI Backend",
     description="AI Mission Assistant for Space Shooter",
-    version="2.0.0"
+    version="2.1.0"
 )
 
 
@@ -138,7 +142,7 @@ def normalize_question(message: str) -> str:
 def create_cache_key(message: str):
 
     data = {
-        "model": GROQ_MODEL,
+        "model": [AI_PROVIDER, OLLAMA_MODEL, GROQ_MODEL],
         "system_prompt": SYSTEM_PROMPT,
         "message": message
     }
@@ -346,7 +350,8 @@ def home():
     return {
         "name": "ASTRA",
         "status": "online",
-        "model": GROQ_MODEL,
+        "model": OLLAMA_MODEL if AI_PROVIDER != "groq" else GROQ_MODEL,
+        "provider_mode": AI_PROVIDER,
         "message": "ASTRA AI Backend is running!"
     }
 
@@ -407,13 +412,6 @@ async def chat(
             detail="Please enter a valid message."
         )
 
-    if not GROQ_API_KEY:
-
-        raise HTTPException(
-            status_code=503,
-            detail="AI service is not configured."
-        )
-
     # =========================
     # CHECK CACHE
     # =========================
@@ -452,13 +450,8 @@ async def chat(
         logger.info("CACHE BYPASS")
 
     # =========================
-    # GROQ API REQUEST
+    # AI REQUEST
     # =========================
-
-    headers = {
-        "Authorization": f"Bearer {GROQ_API_KEY}",
-        "Content-Type": "application/json"
-    }
 
     messages = [
         {
@@ -505,94 +498,62 @@ async def chat(
         "content": user_message
     })
 
-    payload = {
-        "model": GROQ_MODEL,
-        "messages": messages,
-        "temperature": 0.5,
-        "reasoning_effort": "low",
-        "max_completion_tokens": 512
-    }
+    # Local inference first; cloud fallback only in hybrid mode.
+    providers = {
+        "hybrid": ["ollama", "groq"],
+        "ollama": ["ollama"],
+        "groq": ["groq"],
+    }.get(AI_PROVIDER)
+    if providers is None:
+        raise HTTPException(503, "Invalid ASTRA_PROVIDER configuration.")
 
-    try:
-
-        async with httpx.AsyncClient(
-            timeout=20.0
-        ) as client:
-
-            response = await client.post(
-                GROQ_URL,
-                headers=headers,
-                json=payload
-            )
-
-            response.raise_for_status()
-
-            data = response.json()
-
-            reply = data["choices"][0]["message"]["content"]
-
+    last_status = 503
+    last_detail = "AI service is unavailable."
+    for provider in providers:
+        if provider == "groq" and not GROQ_API_KEY:
+            continue
+        try:
+            if provider == "ollama":
+                # Merge system messages for local chat templates.
+                system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+                local_messages = [{"role": "system", "content": system}]
+                local_messages.extend(m for m in messages if m["role"] != "system")
+                async with httpx.AsyncClient(timeout=18.0) as client:
+                    response = await client.post(OLLAMA_URL, json={
+                        "model": OLLAMA_MODEL,
+                        "messages": local_messages,
+                        "stream": False,
+                        "options": {"temperature": 0.3, "num_predict": 120, "num_ctx": 4096},
+                        "keep_alive": "10m",
+                    })
+                    response.raise_for_status()
+                    reply = response.json()["message"]["content"]
+            else:
+                async with httpx.AsyncClient(timeout=9.0 if AI_PROVIDER == "hybrid" else 20.0) as client:
+                    response = await client.post(GROQ_URL, headers={
+                        "Authorization": f"Bearer {GROQ_API_KEY}",
+                    }, json={
+                        "model": GROQ_MODEL, "messages": messages,
+                        "temperature": 0.5, "reasoning_effort": "low",
+                        "max_completion_tokens": 512,
+                    })
+                    response.raise_for_status()
+                    reply = response.json()["choices"][0]["message"]["content"]
             if not isinstance(reply, str) or not reply.strip():
-
-                raise HTTPException(
-                    status_code=502,
-                    detail="ASTRA returned an empty response."
-                )
-
+                raise ValueError("Empty AI response")
             reply = reply.strip()
-
-            # Save successful general responses
+            logger.info("AI PROVIDER: %s", provider)
             if use_cache and cache_key is not None:
-
-                save_cached_response(
-                    cache_key,
-                    reply
-                )
-
-            return {
-                "reply": reply,
-                "cached": False
-            }
-
-    # =========================
-    # ERROR HANDLING
-    # =========================
-
-    except httpx.TimeoutException:
-
-        raise HTTPException(
-            status_code=504,
-            detail="ASTRA is taking too long to respond."
-        )
-
-    except httpx.HTTPStatusError as error:
-
-        logger.warning(
-            "Groq API status: %s",
-            error.response.status_code
-        )
-
-        if error.response.status_code == 429:
-
-            raise HTTPException(
-                status_code=429,
-                detail="AI service is busy. Please try again later."
-            )
-
-        raise HTTPException(
-            status_code=502,
-            detail="Unable to connect to ASTRA AI service."
-        )
-
-    except httpx.RequestError:
-
-        raise HTTPException(
-            status_code=503,
-            detail="Connection error. Please try again."
-        )
-
-    except (KeyError, IndexError, TypeError, ValueError):
-
-        raise HTTPException(
-            status_code=502,
-            detail="Invalid response from AI service."
-        )
+                save_cached_response(cache_key, reply)
+            return {"reply": reply, "cached": False, "provider": provider}
+        except httpx.TimeoutException:
+            last_status, last_detail = 504, "ASTRA is taking too long to respond."
+        except httpx.HTTPStatusError as error:
+            last_status = 429 if error.response.status_code == 429 else 502
+            last_detail = "AI service is busy or unavailable."
+        except httpx.RequestError:
+            last_status, last_detail = 503, "Connection error. Please try again."
+        except (KeyError, IndexError, TypeError, ValueError):
+            last_status, last_detail = 502, "Invalid response from AI service."
+        logger.warning("AI provider %s failed (%s)", provider, last_status)
+    raise HTTPException(status_code=last_status, detail=last_detail)
